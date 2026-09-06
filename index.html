@@ -1,0 +1,3287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="description" content="The Container Market — Curated vintage & bargain interior finds. Shop online or enquire on WhatsApp."/>
+  <title>The Container Market · Vintage & Bargain Interiors</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' style='background:%232A4033'><text y='.85em' x='.1em' font-size='65' font-family='Georgia,serif' fill='%23F5EFE0'>TC</text></svg>"/>
+  <meta name="theme-color" content="#2A4033"/>
+
+  <!-- Open Graph — controls how link looks on WhatsApp, Instagram, Facebook -->
+  <meta property="og:type"        content="website"/>
+  <meta property="og:url"         content="https://thecontainermarket.ng"/>
+  <meta property="og:title"       content="The Container Market · Vintage & Bargain Interiors"/>
+  <meta property="og:description" content="Curated vintage interior finds, décor & stationery. Buy online or enquire on WhatsApp. Lagos, Nigeria."/>
+  <meta property="og:image"       content="https://thecontainermarket.ng/og-image.jpg"/>
+  <meta property="og:site_name"   content="The Container Market"/>
+  <meta name="twitter:card"       content="summary_large_image"/>
+  <meta name="twitter:title"      content="The Container Market · Vintage & Bargain Interiors"/>
+  <meta name="twitter:description" content="Curated vintage interior finds, décor & stationery. Buy online or enquire on WhatsApp. Lagos, Nigeria."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Lora:wght@400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <style>
+    /* ── TOKENS ── */
+    :root{
+      --ink:#2B1E12;--ink-soft:#5C4433;
+      --cream:#F5EFE0;--cream-alt:#EDE3CE;--cream-dark:#D9CCAE;
+      --green:#2A4033;--green-mid:#3B5E48;--green-lt:#EAF0E8;
+      --terra:#B03A1A;--terra-lt:#F7E6DF;
+      --gold:#9E7B38;--gold-lt:#F4EBD6;
+      --border:#C8B99A;--border-dk:#A0896A;
+      --radius:6px;--radius-lg:12px;
+      --ff-head:'Playfair Display',Georgia,serif;
+      --ff-body:'Lora',Georgia,serif;
+      --ff-mono:'DM Mono',monospace;
+      --shadow-sm:0 1px 4px rgba(43,30,18,.10);
+      --shadow-md:0 4px 18px rgba(43,30,18,.16);
+      --cart-width:340px;
+    }
+
+    /* ── RESET ── */
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--ff-body);background:var(--cream);color:var(--ink);
+      font-size:16px;line-height:1.6;overflow-x:hidden}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    button{cursor:pointer;font-family:inherit}
+    .visually-hidden{position:absolute;width:1px;height:1px;padding:0;
+      margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+    /* ══════════════════════════════════════════
+       TOP BAR
+    ══════════════════════════════════════════ */
+    #hero{background:var(--green);color:var(--cream);position:relative}
+
+    .hero-topbar{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:.9rem 1.25rem;border-bottom:1px solid rgba(245,239,224,.14);
+      position:relative;z-index:10;
+    }
+    .logo{font-family:var(--ff-head);font-size:23px;font-weight:700;font-style:italic;
+      color:var(--cream);line-height:1.2;letter-spacing:.3px}
+    .logo span{display:block;font-style:normal;font-size:9px;font-weight:400;
+      font-family:var(--ff-mono);letter-spacing:1.8px;text-transform:uppercase;
+      color:var(--cream-dark);margin-top:3px}
+
+    .topbar-right{display:flex;align-items:center;gap:.5rem}
+
+    /* Cart icon with badge */
+    #cart-btn{
+      background:rgba(245,239,224,.1);border:1px solid rgba(245,239,224,.2);
+      color:var(--cream);border-radius:var(--radius);padding:7px 12px;
+      font-family:var(--ff-mono);font-size:11px;position:relative;
+      display:flex;align-items:center;gap:6px;transition:background .2s;
+    }
+    #cart-btn:hover{background:rgba(245,239,224,.18)}
+    #cart-count{
+      background:var(--terra);color:#fff;border-radius:50%;
+      width:18px;height:18px;font-size:10px;display:none;
+      align-items:center;justify-content:center;font-weight:500;
+    }
+    #cart-count.show{display:flex}
+
+    /* Wishlist btn */
+    #btn-wishlist{
+      background:rgba(245,239,224,.1);border:1px solid rgba(245,239,224,.2);
+      color:var(--cream);border-radius:var(--radius);padding:7px 10px;
+      font-size:15px;transition:background .2s;
+    }
+    #btn-wishlist:hover{background:rgba(245,239,224,.18)}
+
+    /* Hamburger */
+    #btn-menu{
+      background:rgba(245,239,224,.1);border:1px solid rgba(245,239,224,.2);
+      color:var(--cream);border-radius:var(--radius);padding:7px 10px;
+      font-size:18px;line-height:1;transition:background .2s;
+    }
+    #btn-menu:hover{background:rgba(245,239,224,.18)}
+
+    /* ══════════════════════════════════════════
+       SIDE MENU (hamburger drawer)
+    ══════════════════════════════════════════ */
+    #side-menu{
+      position:fixed;top:0;right:-320px;width:300px;height:100vh;
+      background:var(--green);z-index:2000;transition:right .3s ease;
+      overflow-y:auto;display:flex;flex-direction:column;
+    }
+    #side-menu.open{right:0}
+    .menu-overlay{
+      position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1999;
+      display:none;
+    }
+    .menu-overlay.show{display:block}
+
+    .menu-header{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:1.25rem 1.25rem 1rem;
+      border-bottom:1px solid rgba(245,239,224,.12);
+    }
+    .menu-logo{font-family:var(--ff-head);font-size:15px;font-style:italic;
+      color:var(--cream)}
+    #menu-close{background:none;border:none;color:var(--cream);
+      font-size:22px;padding:4px;line-height:1}
+
+    .menu-section{padding:.75rem 0}
+    .menu-section-label{
+      font-family:var(--ff-mono);font-size:9px;letter-spacing:1.5px;
+      text-transform:uppercase;color:rgba(245,239,224,.45);
+      padding:.25rem 1.25rem .5rem;
+    }
+    .menu-item{
+      display:flex;align-items:center;gap:.75rem;
+      padding:.75rem 1.25rem;color:var(--cream);font-size:14px;
+      border:none;background:none;width:100%;text-align:left;
+      transition:background .15s;cursor:pointer;font-family:var(--ff-body);
+    }
+    .menu-item:hover{background:rgba(245,239,224,.08)}
+    .menu-item .mi-icon{font-size:18px;width:24px;text-align:center;flex-shrink:0}
+    .menu-item .mi-label{flex:1}
+    .menu-item .mi-badge{
+      background:var(--terra);color:#fff;border-radius:20px;
+      padding:1px 8px;font-size:10px;font-family:var(--ff-mono);
+    }
+    .menu-divider{border:none;border-top:1px solid rgba(245,239,224,.1);margin:.25rem 0}
+
+    .menu-wa-btn{
+      margin:1rem 1.25rem;background:#25D366;color:#fff;border:none;
+      border-radius:var(--radius);padding:11px;font-family:var(--ff-mono);
+      font-size:12px;letter-spacing:.5px;text-transform:uppercase;
+      width:calc(100% - 2.5rem);display:flex;align-items:center;
+      justify-content:center;gap:8px;cursor:pointer;transition:opacity .2s;
+    }
+    .menu-wa-btn:hover{opacity:.88}
+
+    /* ══════════════════════════════════════════
+       CART DRAWER
+    ══════════════════════════════════════════ */
+    #cart-drawer{
+      position:fixed;top:0;right:-360px;width:var(--cart-width);
+      max-width:100vw;height:100vh;background:#fff;z-index:2000;
+      transition:right .3s ease;display:flex;flex-direction:column;
+      box-shadow:-4px 0 24px rgba(43,30,18,.12);
+    }
+    #cart-drawer.open{right:0}
+
+    .cart-header{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:1.1rem 1.25rem;border-bottom:1px solid var(--border);
+      background:var(--green);color:var(--cream);
+    }
+    .cart-header h3{font-family:var(--ff-head);font-size:16px;font-weight:500}
+    #cart-close{background:none;border:none;color:var(--cream);
+      font-size:22px;cursor:pointer;padding:4px;line-height:1}
+
+    .cart-items{flex:1;overflow-y:auto;padding:.75rem}
+    .cart-empty{
+      text-align:center;padding:3rem 1rem;color:var(--ink-soft);
+      font-size:14px;
+    }
+    .cart-empty-icon{font-size:40px;margin-bottom:.75rem}
+
+    .cart-item{
+      display:flex;gap:.75rem;padding:.85rem 0;
+      border-bottom:1px solid var(--border);align-items:flex-start;
+    }
+    .cart-item-img{
+      width:60px;height:80px;object-fit:cover;border-radius:4px;
+      border:1px solid var(--border);flex-shrink:0;
+    }
+    .cart-item-info{flex:1;min-width:0}
+    .cart-item-name{font-size:13px;font-weight:500;color:var(--ink);
+      line-height:1.3;margin-bottom:3px;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .cart-item-price{font-family:var(--ff-mono);font-size:13px;
+      color:var(--green);margin-bottom:6px}
+    .cart-item-qty{
+      display:flex;align-items:center;gap:.4rem;
+    }
+    .qty-btn{
+      width:26px;height:26px;border:1px solid var(--border);
+      background:var(--cream-alt);border-radius:4px;font-size:14px;
+      display:flex;align-items:center;justify-content:center;
+      cursor:pointer;flex-shrink:0;transition:background .15s;
+    }
+    .qty-btn:hover{background:var(--border)}
+    .qty-num{font-family:var(--ff-mono);font-size:13px;min-width:20px;
+      text-align:center}
+    .cart-item-remove{
+      background:none;border:none;color:var(--border-dk);
+      font-size:16px;cursor:pointer;padding:2px;flex-shrink:0;
+      line-height:1;transition:color .15s;
+    }
+    .cart-item-remove:hover{color:var(--terra)}
+
+    .cart-footer{
+      border-top:1px solid var(--border);padding:1rem 1.25rem;
+      background:#fff;
+    }
+    .cart-subtotal{
+      display:flex;justify-content:space-between;align-items:center;
+      margin-bottom:.5rem;font-size:13px;color:var(--ink-soft);
+    }
+    .cart-total{
+      display:flex;justify-content:space-between;align-items:center;
+      margin-bottom:1rem;font-size:16px;font-weight:500;color:var(--ink);
+    }
+    .cart-total span:last-child{font-family:var(--ff-mono);color:var(--green)}
+    .btn-checkout{
+      width:100%;background:var(--terra);color:#fff;border:none;
+      border-radius:var(--radius);padding:13px;font-family:var(--ff-mono);
+      font-size:13px;letter-spacing:.5px;text-transform:uppercase;
+      transition:background .2s;margin-bottom:.6rem;
+    }
+    .btn-checkout:hover{background:#922F12}
+    .btn-wa-checkout{
+      width:100%;background:#25D366;color:#fff;border:none;
+      border-radius:var(--radius);padding:11px;font-family:var(--ff-mono);
+      font-size:12px;letter-spacing:.4px;text-transform:uppercase;
+      transition:opacity .2s;display:flex;align-items:center;
+      justify-content:center;gap:6px;
+    }
+    .btn-wa-checkout:hover{opacity:.88}
+
+    /* ══════════════════════════════════════════
+       HERO BODY
+    ══════════════════════════════════════════ */
+    .hero-body{padding:2rem 1.25rem 1.25rem;position:relative;z-index:2}
+    .hero-eyebrow{font-family:var(--ff-mono);font-size:10px;letter-spacing:2px;
+      text-transform:uppercase;color:var(--cream-dark);margin-bottom:.65rem}
+    .hero-headline{font-family:var(--ff-head);
+      font-size:clamp(24px,7vw,36px);font-weight:700;line-height:1.18;
+      color:var(--cream);margin-bottom:.85rem}
+    .hero-headline em{font-style:italic;color:var(--cream-dark)}
+    .hero-sub{font-size:13px;color:var(--cream-dark);max-width:320px;
+      line-height:1.65;margin-bottom:1.5rem}
+
+    .hero-search{display:flex;border:1.5px solid rgba(245,239,224,.25);
+      border-radius:var(--radius-lg);overflow:hidden;
+      background:rgba(245,239,224,.08);margin-bottom:1.25rem}
+    #input-search{flex:1;background:transparent;border:none;outline:none;
+      padding:12px 14px;font-family:var(--ff-body);font-size:14px;
+      color:var(--cream)}
+    #input-search::placeholder{color:rgba(245,239,224,.45)}
+    .hero-search button{background:var(--terra);border:none;color:#fff;
+      padding:12px 16px;font-family:var(--ff-mono);font-size:11px;
+      letter-spacing:.6px;text-transform:uppercase;transition:background .2s;
+      white-space:nowrap}
+    .hero-search button:hover{background:#922F12}
+
+    .hero-stats{display:flex;gap:.6rem;flex-wrap:wrap}
+    .stat-pill{background:rgba(245,239,224,.08);border:1px solid rgba(245,239,224,.16);
+      border-radius:20px;padding:4px 12px;font-family:var(--ff-mono);
+      font-size:10px;color:var(--cream-dark)}
+    .stat-pill strong{color:var(--cream);font-size:12px}
+
+    /* Category filter chips */
+    .hero-filters{
+      padding:.65rem 1.25rem;display:flex;gap:.5rem;overflow-x:auto;
+      -webkit-overflow-scrolling:touch;scrollbar-width:none;
+      border-top:1px solid rgba(245,239,224,.1);position:relative;z-index:2;
+    }
+    .hero-filters::-webkit-scrollbar{display:none}
+    .filter-chip{
+      flex-shrink:0;background:rgba(245,239,224,.08);
+      border:1px solid rgba(245,239,224,.2);color:var(--cream-dark);
+      border-radius:20px;padding:5px 13px;font-family:var(--ff-mono);
+      font-size:10px;transition:all .2s;white-space:nowrap;letter-spacing:.3px;
+    }
+    .filter-chip:hover,.filter-chip.active{
+      background:var(--terra);border-color:var(--terra);color:#fff}
+    .filter-chip:active{transform:scale(.93)}
+    .filter-chip.active{animation:chipPop .28s ease}
+    @keyframes chipPop{0%{transform:scale(1)}45%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+    /* ══════════════════════════════════════════
+       MAIN / PRODUCT GRID
+    ══════════════════════════════════════════ */
+    #main{padding:1.5rem 1.25rem 2rem}
+
+    /* Insights */
+    #insights-panel{
+      background:var(--green);color:var(--cream);border-radius:var(--radius-lg);
+      padding:1rem 1.25rem;margin-bottom:1.5rem;
+      display:flex;align-items:flex-start;gap:.75rem;position:relative;
+      overflow:hidden;
+    }
+    .insights-icon{font-size:20px;flex-shrink:0;margin-top:2px}
+    .insights-text{flex:1}
+    .insights-label{font-family:var(--ff-mono);font-size:9px;letter-spacing:1.5px;
+      text-transform:uppercase;color:var(--cream-dark);margin-bottom:3px}
+    .insights-msg{font-size:13px;line-height:1.5;color:var(--cream)}
+    .insights-msg strong{color:var(--cream-dark)}
+    #insights-refresh{
+      background:rgba(245,239,224,.12);border:1px solid rgba(245,239,224,.2);
+      color:var(--cream-dark);border-radius:var(--radius);padding:4px 9px;
+      font-family:var(--ff-mono);font-size:10px;flex-shrink:0;
+      align-self:center;cursor:pointer;transition:background .2s;
+    }
+    #insights-refresh:hover{background:rgba(245,239,224,.2)}
+
+    .section-head{
+      display:flex;align-items:baseline;justify-content:space-between;
+      margin-bottom:1rem;
+    }
+    .section-head h2{font-family:var(--ff-head);font-size:19px;
+      font-weight:500;color:var(--ink)}
+    .section-head h2 em{font-style:italic;color:var(--ink-soft)}
+    .section-head a{font-family:var(--ff-mono);font-size:11px;
+      color:var(--terra);text-decoration:underline;text-underline-offset:3px}
+
+    /* Product grid */
+    #list-root{scroll-margin-top:18px;display:grid;grid-template-columns:1fr 1fr;
+      gap:.85rem;list-style:none}
+    @media(min-width:540px){#list-root{grid-template-columns:repeat(3,1fr)}}
+    @media(min-width:900px){#list-root{grid-template-columns:repeat(4,1fr)}}
+
+    /* Product card */
+    .product-card{
+      background:#fff;border:1px solid var(--border);
+      border-radius:var(--radius-lg);overflow:hidden;
+      display:flex;flex-direction:column;
+      transition:box-shadow .22s,transform .22s,opacity .5s ease,translate .5s cubic-bezier(.2,.8,.2,1);
+      position:relative;
+    }
+    .product-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+    /* Scroll-reveal: cards start faded/lowered, then rise into place */
+    .product-card.reveal{opacity:0;translate:0 22px;}
+    .product-card.reveal.in{opacity:1;translate:0 0;}
+    @media(prefers-reduced-motion:reduce){
+      .product-card.reveal,.product-card.reveal.in{opacity:1;translate:0 0;transition:none}
+    }
+
+    .card-img{
+      aspect-ratio:3/4;background:var(--cream-alt);
+      position:relative;overflow:hidden;cursor:pointer;
+    }
+    .card-img img{
+      position:absolute;inset:8%;width:84%;height:84%;
+      object-fit:contain;object-position:center;
+      transition:transform .35s ease;pointer-events:none;
+    }
+    .product-card:hover .card-img img{transform:scale(1.04)}
+    .card-img::after{
+      content:'🔍 Tap to view';
+      position:absolute;bottom:0;left:0;right:0;
+      background:linear-gradient(transparent,rgba(43,30,18,.65));
+      color:#fff;font-family:var(--ff-mono);font-size:9px;
+      letter-spacing:.5px;text-align:center;
+      padding:.75rem .5rem .4rem;
+      opacity:0;transition:opacity .25s;pointer-events:none;
+    }
+    .product-card:hover .card-img::after{opacity:1}
+
+    .card-badge{
+      position:absolute;top:8px;left:8px;font-family:var(--ff-mono);
+      font-size:9px;letter-spacing:.5px;text-transform:uppercase;
+      padding:3px 8px;border-radius:20px;font-weight:500;pointer-events:none;
+    }
+    .card-badge--offer{background:var(--terra);color:#fff}
+    .card-badge--new{background:var(--green);color:var(--cream)}
+    .card-badge--rare{background:var(--gold);color:#fff}
+
+    .card-wishlist{
+      position:absolute;top:8px;right:8px;
+      background:rgba(255,255,255,.85);border:none;border-radius:50%;
+      width:30px;height:30px;display:flex;align-items:center;
+      justify-content:center;font-size:14px;transition:background .2s;
+      z-index:2;
+    }
+    .card-wishlist:hover{background:#fff}
+    .card-wishlist.saved{background:#fff}
+
+    .card-body{
+      padding:.65rem .8rem .8rem;flex:1;display:flex;flex-direction:column}
+    .card-name{
+      font-family:var(--ff-head);font-size:13px;font-weight:500;
+      line-height:1.3;color:var(--ink);margin-bottom:2px;
+    }
+    .card-origin{font-family:var(--ff-mono);font-size:9px;color:var(--ink-soft);
+      letter-spacing:.3px;margin-bottom:5px;opacity:.8}
+    .card-price-row{display:flex;align-items:baseline;gap:5px;margin-bottom:7px}
+    .card-price{font-family:var(--ff-mono);font-size:13px;font-weight:500;
+      color:var(--green)}
+    .card-price-orig{font-family:var(--ff-mono);font-size:10px;
+      color:var(--border-dk);text-decoration:line-through}
+
+    /* Three action buttons */
+    .card-actions{
+      display:grid;grid-template-columns:1fr 1fr;gap:.35rem;
+      margin-top:auto;
+    }
+    .btn-enquire{
+      background:var(--green);color:var(--cream);border:none;
+      border-radius:var(--radius);padding:7px 4px;font-family:var(--ff-mono);
+      font-size:9px;letter-spacing:.3px;text-align:center;
+      transition:background .2s;
+    }
+    .btn-enquire:hover{background:var(--green-mid)}
+    .btn-buy{
+      background:var(--terra);color:#fff;border:none;
+      border-radius:var(--radius);padding:7px 4px;font-family:var(--ff-mono);
+      font-size:9px;letter-spacing:.3px;text-align:center;
+      transition:background .2s;
+    }
+    .btn-buy:hover{background:#922F12}
+    .btn-cart{
+      grid-column:1/-1;
+      background:var(--cream-alt);color:var(--ink);
+      border:1px solid var(--border);border-radius:var(--radius);
+      padding:7px 4px;font-family:var(--ff-mono);font-size:9px;
+      letter-spacing:.3px;text-align:center;transition:all .2s;
+      display:flex;align-items:center;justify-content:center;gap:5px;
+    }
+    .btn-cart:hover{background:var(--green);color:var(--cream);border-color:var(--green)}
+    .btn-cart.in-cart{background:var(--green-lt);color:var(--green);
+      border-color:#8AB49A}
+
+    /* ══════════════════════════════════════════
+       SELLER UPLOAD SECTION
+    ══════════════════════════════════════════ */
+    #seller-section{
+      margin-top:2rem;background:var(--cream-alt);
+      border:1.5px dashed var(--border-dk);border-radius:var(--radius-lg);
+      overflow:hidden;
+    }
+    .seller-header{
+      background:var(--green);color:var(--cream);
+      padding:1.1rem 1.25rem;cursor:pointer;
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .seller-header h3{font-family:var(--ff-head);font-size:16px;
+      font-style:italic;font-weight:500}
+    .seller-header p{font-size:12px;opacity:.75;margin-top:2px;
+      font-family:var(--ff-mono)}
+    .seller-toggle{font-size:20px;flex-shrink:0;transition:transform .25s}
+    .seller-toggle.open{transform:rotate(180deg)}
+
+    .seller-form{display:none;padding:1.25rem}
+    .seller-form.open{display:block}
+
+    .sf-grid{display:grid;gap:.75rem}
+    .sf-row{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}
+    .sf-field label{
+      display:block;font-family:var(--ff-mono);font-size:10px;
+      letter-spacing:.6px;text-transform:uppercase;color:var(--ink-soft);
+      margin-bottom:4px;
+    }
+    .sf-field input,.sf-field select,.sf-field textarea{
+      width:100%;border:1.5px solid var(--border);border-radius:var(--radius);
+      padding:9px 11px;font-family:var(--ff-body);font-size:13px;
+      background:#fff;color:var(--ink);outline:none;transition:border-color .2s;
+    }
+    .sf-field input:focus,.sf-field select:focus,.sf-field textarea:focus{
+      border-color:var(--green)}
+    .sf-field textarea{min-height:70px;resize:vertical}
+
+    /* Photo upload in seller form */
+    #sf-photo-btn{
+      width:100%;padding:1.25rem;background:#fff;
+      border:2px dashed var(--border);border-radius:var(--radius);
+      font-size:14px;font-family:var(--ff-body);color:var(--ink-soft);
+      cursor:pointer;text-align:center;line-height:1.8;transition:border-color .2s;
+    }
+    #sf-photo-btn:hover{border-color:var(--green)}
+    #sf-photo-input{position:absolute;width:1px;height:1px;opacity:0}
+    #sf-preview{
+      width:100%;aspect-ratio:4/3;object-fit:cover;
+      border-radius:var(--radius);display:none;border:1px solid var(--border);
+      margin-top:.5rem;
+    }
+
+    .btn-seller-submit{
+      width:100%;background:var(--terra);color:#fff;border:none;
+      border-radius:var(--radius);padding:12px;font-family:var(--ff-mono);
+      font-size:12px;letter-spacing:.6px;text-transform:uppercase;
+      margin-top:.5rem;transition:background .2s;display:flex;
+      align-items:center;justify-content:center;gap:8px;
+    }
+    .btn-seller-submit:hover{background:#922F12}
+
+    /* ══════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════ */
+    #footer{background:var(--ink);color:var(--cream-dark);
+      padding:2rem 1.25rem 1.5rem}
+    .footer-logo{font-family:var(--ff-head);font-size:18px;font-style:italic;
+      color:var(--cream);margin-bottom:4px}
+    .footer-tagline{font-family:var(--ff-mono);font-size:10px;letter-spacing:1.5px;
+      text-transform:uppercase;opacity:.7;margin-bottom:1.25rem}
+    .footer-divider{border:none;border-top:1px solid rgba(245,239,224,.12);
+      margin-bottom:1.25rem}
+    .footer-newsletter p{font-size:13px;opacity:.7;margin-bottom:.65rem}
+    .nl-row{display:flex;border:1px solid rgba(245,239,224,.2);
+      border-radius:var(--radius);overflow:hidden;margin-bottom:1.25rem}
+    #input-email{flex:1;background:rgba(245,239,224,.06);border:none;
+      outline:none;padding:10px 12px;font-family:var(--ff-body);font-size:13px;
+      color:var(--cream)}
+    #input-email::placeholder{color:rgba(245,239,224,.35)}
+    .nl-btn{background:var(--terra);border:none;color:#fff;padding:10px 14px;
+      font-family:var(--ff-mono);font-size:11px;text-transform:uppercase;
+      transition:background .2s}
+    .nl-btn:hover{background:#922F12}
+    .footer-links{display:grid;grid-template-columns:1fr 1fr;gap:.3rem 1rem;
+      margin-bottom:1.25rem}
+    .footer-links a{font-size:13px;opacity:.6;transition:opacity .2s}
+    .footer-links a:hover{opacity:1}
+    .footer-social{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.25rem}
+    .social-btn{background:rgba(245,239,224,.08);border:1px solid rgba(245,239,224,.15);
+      color:var(--cream-dark);border-radius:var(--radius);padding:7px 12px;
+      font-family:var(--ff-mono);font-size:11px;transition:background .2s;
+      text-decoration:none;display:inline-block}
+    .social-btn:hover{background:rgba(245,239,224,.16)}
+    .footer-copy{font-family:var(--ff-mono);font-size:10px;letter-spacing:.4px;
+      opacity:.35;text-align:center;padding-top:1rem;
+      border-top:1px solid rgba(245,239,224,.08)}
+
+    /* ══════════════════════════════════════════
+       FLOATING WA
+    ══════════════════════════════════════════ */
+    #wa-float{
+      position:fixed;bottom:1.25rem;right:1.25rem;z-index:1000;
+      background:#25D366;color:#fff;border:none;border-radius:50px;
+      padding:11px 16px;font-family:var(--ff-mono);font-size:12px;
+      letter-spacing:.3px;box-shadow:0 4px 20px rgba(37,211,102,.35);
+      display:flex;align-items:center;gap:6px;transition:transform .2s,box-shadow .2s;
+    }
+    #wa-float:hover{transform:scale(1.04);box-shadow:0 6px 26px rgba(37,211,102,.45)}
+
+    /* ══════════════════════════════════════════
+       PAY MODAL
+    ══════════════════════════════════════════ */
+    #pay-modal{
+      display:none;position:fixed;inset:0;background:rgba(43,30,18,.6);
+      z-index:3000;align-items:flex-end;justify-content:center;
+    }
+    #pay-modal.open{display:flex}
+    .pay-sheet{
+      background:#fff;border-radius:16px 16px 0 0;
+      padding:1.5rem 1.25rem 2rem;width:100%;max-width:480px;
+    }
+    .pay-sheet h3{font-family:var(--ff-head);font-size:17px;
+      color:var(--ink);margin-bottom:.25rem}
+    .pay-price{font-family:var(--ff-mono);font-size:19px;
+      color:var(--green);margin-bottom:1rem}
+    .pay-sheet label{font-family:var(--ff-mono);font-size:10px;
+      letter-spacing:.6px;text-transform:uppercase;color:var(--ink-soft);
+      display:block;margin-bottom:3px;margin-top:.75rem}
+    .pay-sheet input{width:100%;border:1px solid var(--border);
+      border-radius:var(--radius);padding:10px 12px;font-family:var(--ff-body);
+      font-size:14px;color:var(--ink);outline:none}
+    .pay-actions{display:grid;grid-template-columns:1fr 1fr;
+      gap:.6rem;margin-top:1.25rem}
+    .btn-pay-confirm{background:var(--green);color:#fff;border:none;
+      border-radius:var(--radius);padding:12px;font-family:var(--ff-mono);
+      font-size:12px;letter-spacing:.5px;text-transform:uppercase;
+      transition:background .2s}
+    .btn-pay-confirm:hover{background:var(--green-mid)}
+    .btn-pay-cancel{background:var(--cream-alt);color:var(--ink-soft);
+      border:none;border-radius:var(--radius);padding:12px;
+      font-family:var(--ff-mono);font-size:12px;letter-spacing:.5px;
+      text-transform:uppercase}
+
+    /* ══════════════════════════════════════════
+       ORDER TRACKER MODAL
+    ══════════════════════════════════════════ */
+    #orders-modal{
+      display:none;position:fixed;inset:0;background:rgba(43,30,18,.6);
+      z-index:3000;align-items:center;justify-content:center;padding:1rem;
+    }
+    #orders-modal.open{display:flex}
+    .orders-sheet{
+      background:#fff;border-radius:14px;
+      padding:1.5rem 1.25rem;width:100%;max-width:420px;
+    }
+
+    /* ══════════════════════════════════════════
+       INFO MODAL — How it works / FAQs / Secure payments / Contact
+    ══════════════════════════════════════════ */
+    #info-modal{
+      display:none;position:fixed;inset:0;background:rgba(43,30,18,.6);
+      z-index:3000;align-items:center;justify-content:center;padding:1rem;
+    }
+    #info-modal.open{display:flex}
+    .info-sheet{
+      background:#fff;border-radius:14px;
+      padding:1.5rem 1.25rem;width:100%;max-width:460px;
+      max-height:80vh;overflow-y:auto;
+    }
+    .info-sheet h3{font-family:var(--ff-head);font-size:18px;
+      color:var(--ink);margin-bottom:.75rem}
+    .info-tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:1rem}
+    .info-tab{background:var(--cream-alt);color:var(--ink-soft);border:none;
+      border-radius:20px;padding:6px 12px;font-family:var(--ff-mono);
+      font-size:10px;letter-spacing:.4px;text-transform:uppercase}
+    .info-tab.active{background:var(--terra);color:#fff}
+    .info-panel{display:none;font-family:var(--ff-body);font-size:14px;
+      color:var(--ink);line-height:1.6}
+    .info-panel.active{display:block}
+    .info-panel h4{font-family:var(--ff-head);font-size:14.5px;margin:.9rem 0 .3rem}
+    .info-panel h4:first-child{margin-top:0}
+    .info-panel ol,.info-panel ul{margin:0 0 0 1.1rem}
+    .info-panel li{margin-bottom:.35rem}
+    .btn-close-info{width:100%;background:var(--cream-alt);color:var(--ink-soft);
+      border:none;border-radius:var(--radius);padding:12px;margin-top:1.25rem;
+      font-family:var(--ff-mono);font-size:12px;letter-spacing:.5px;
+      text-transform:uppercase}
+    .orders-sheet h3{font-family:var(--ff-head);font-size:18px;
+      margin-bottom:.5rem}
+    .orders-sheet p{font-size:13px;color:var(--ink-soft);margin-bottom:1rem;
+      line-height:1.6}
+    .orders-sheet input{width:100%;border:1.5px solid var(--border);
+      border-radius:var(--radius);padding:10px 12px;font-size:14px;
+      font-family:var(--ff-body);color:var(--ink);outline:none;
+      margin-bottom:.75rem}
+    .orders-sheet input:focus{border-color:var(--green)}
+    .btn-track{
+      width:100%;background:var(--green);color:#fff;border:none;
+      border-radius:var(--radius);padding:11px;font-family:var(--ff-mono);
+      font-size:12px;letter-spacing:.5px;text-transform:uppercase;
+      margin-bottom:.5rem;transition:background .2s;
+    }
+    .btn-track:hover{background:var(--green-mid)}
+    .btn-close-orders{
+      width:100%;background:var(--cream-alt);color:var(--ink-soft);
+      border:none;border-radius:var(--radius);padding:10px;
+      font-family:var(--ff-mono);font-size:12px;
+    }
+    #track-result{
+      background:var(--green-lt);border:1px solid #8AB49A;
+      border-radius:var(--radius);padding:.85rem;margin-top:.75rem;
+      font-size:13px;color:var(--green);display:none;line-height:1.6;
+    }
+
+    /* ══ HERO SLIDESHOW — CARD CAROUSEL ══ */
+    #hero-slideshow{
+      position:relative;background:var(--cream-alt);
+      padding:1.5rem 0 0;overflow:hidden;
+    }
+    .strack-wrap{
+      overflow:hidden;
+      padding:0 1rem;
+    }
+    .strack{
+      display:flex;gap:1rem;
+      transition:transform .45s cubic-bezier(.4,0,.2,1);
+      will-change:transform;
+    }
+    .scard{
+      flex:0 0 calc(33.333% - .67rem);
+      min-width:0;background:#fff;
+      border:1px solid var(--border);
+      border-radius:var(--radius-lg);
+      overflow:hidden;
+    }
+    @media(max-width:640px){
+      .scard{flex:0 0 calc(50% - .5rem)}
+    }
+    @media(max-width:380px){
+      .scard{flex:0 0 80%}
+    }
+    .scard-img{
+      aspect-ratio:3/4;position:relative;overflow:hidden;
+      background:var(--cream-alt);
+    }
+    .scard-img img{
+      width:100%;height:100%;
+      object-fit:cover;object-position:center;
+      display:block;transition:transform .4s ease;
+    }
+    .scard:hover .scard-img img{transform:scale(1.04)}
+    .scard-tag{
+      position:absolute;top:8px;left:8px;
+      background:#E01010;color:#fff;
+      font-family:var(--ff-mono);font-size:9px;
+      letter-spacing:1px;text-transform:uppercase;
+      padding:3px 8px;
+    }
+    .scard-body{
+      padding:.75rem;
+    }
+    .scard-name{
+      font-family:var(--ff-head);font-size:13px;
+      color:var(--ink);font-weight:500;
+      line-height:1.3;margin-bottom:4px;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .scard-price-row{display:flex;align-items:baseline;gap:5px;margin-bottom:.6rem}
+    .scard-price{font-family:var(--ff-mono);font-size:13px;color:var(--green);font-weight:500}
+    .scard-orig{font-family:var(--ff-mono);font-size:10px;color:var(--border-dk);text-decoration:line-through}
+    .scard-btn{
+      background:#E01010;color:#fff;border:none;
+      padding:7px 14px;
+      font-family:var(--ff-mono);font-size:9px;letter-spacing:.8px;
+      text-transform:uppercase;cursor:pointer;
+      transition:background .2s;width:100%;
+    }
+    .scard-btn:hover{background:#c00}
+    /* Arrows */
+    .sarrow{
+      position:absolute;top:40%;transform:translateY(-50%);
+      background:#fff;border:1px solid var(--border);
+      color:var(--ink);font-size:16px;
+      width:36px;height:36px;border-radius:50%;
+      cursor:pointer;z-index:10;
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 2px 8px rgba(0,0,0,.12);
+      transition:background .2s;
+    }
+    .sarrow:hover{background:var(--green);color:#fff;border-color:var(--green)}
+    .sarrow-prev{left:4px}
+    .sarrow-next{right:4px}
+    /* Dots */
+    .sdots{
+      display:flex;justify-content:center;gap:6px;
+      padding:.75rem 0;
+    }
+    .sdot{
+      width:6px;height:6px;border-radius:50%;
+      background:var(--border);border:none;cursor:pointer;
+      transition:background .2s,transform .2s;padding:0;
+    }
+    .sdot.sactive{background:var(--green);transform:scale(1.3)}
+
+    /* ══════════════════════════════════════════
+       LAUNCH SALE BANNER
+    ══════════════════════════════════════════ */
+    #sale-banner{
+      background:var(--terra);
+      color:#fff;padding:.9rem 1.25rem;
+      border-bottom:1px solid rgba(0,0,0,.1);
+    }
+    .sale-banner-inner{
+      display:flex;align-items:center;gap:1rem;max-width:700px;margin:0 auto;
+    }
+    .sale-fire{display:none}
+    .sale-text{flex:1}
+    .sale-title{
+      font-family:var(--ff-mono);font-size:11px;font-weight:500;
+      color:#fff;letter-spacing:1.2px;text-transform:uppercase;
+    }
+    .sale-sub{font-size:11px;font-family:var(--ff-mono);
+      color:rgba(255,255,255,.75);margin-top:2px;letter-spacing:.3px}
+    .sale-cta{
+      background:#fff;color:var(--terra);border:none;
+      padding:8px 16px;
+      font-family:var(--ff-mono);font-size:10px;letter-spacing:.8px;
+      text-transform:uppercase;cursor:pointer;white-space:nowrap;
+      transition:background .2s;flex-shrink:0;font-weight:500;
+    }
+    .sale-cta:hover{background:var(--cream)}
+
+    /* ══════════════════════════════════════════
+       STORE LOCATOR
+    ══════════════════════════════════════════ */
+    #store-locator{background:var(--ink);margin-top:2rem}
+
+    /* Info bar */
+    .store-info-bar{
+      background:var(--ink);
+      border-bottom:1px solid rgba(245,239,224,.08);
+      padding:1.5rem 1.25rem;
+    }
+    .store-info-inner{
+      max-width:860px;margin:0 auto;
+      display:grid;grid-template-columns:1fr;gap:1.25rem;
+    }
+    @media(min-width:640px){
+      .store-info-inner{grid-template-columns:auto 1px auto 1px auto;align-items:center;gap:0}
+    }
+    .store-info-block{padding:0 1.5rem}
+    .store-info-block:first-child{padding-left:0}
+    .store-info-divider{
+      display:none;width:1px;background:rgba(245,239,224,.12);align-self:stretch;
+    }
+    @media(min-width:640px){.store-info-divider{display:block}}
+    .store-info-label{
+      font-family:var(--ff-mono);font-size:9px;letter-spacing:1.5px;
+      text-transform:uppercase;color:var(--terra);margin-bottom:.5rem;
+    }
+    .store-info-value{
+      font-size:13px;color:rgba(245,239,224,.85);line-height:1.7;
+    }
+    .store-info-muted{color:rgba(245,239,224,.4)}
+    .store-dir-btn{
+      display:inline-flex;align-items:center;gap:.5rem;
+      border:1px solid rgba(245,239,224,.25);color:rgba(245,239,224,.85);
+      font-family:var(--ff-mono);font-size:10px;letter-spacing:1px;
+      text-transform:uppercase;padding:10px 18px;text-decoration:none;
+      transition:border-color .2s,color .2s;white-space:nowrap;
+    }
+    .store-dir-btn:hover{border-color:#fff;color:#fff}
+
+    /* Full-width map */
+    .store-map-full{
+      width:100%;height:60vw;max-height:420px;min-height:260px;
+      background:#1a1a1a;position:relative;overflow:hidden;
+    }
+
+    /* Bottom CTA strip */
+    .store-cta-strip{
+      background:var(--ink);
+      border-top:1px solid rgba(245,239,224,.08);
+      display:flex;justify-content:center;
+      padding:0;
+    }
+    .store-cta-divider{background:rgba(245,239,224,.08)}
+    .store-cta-item{
+      display:flex;flex-direction:column;align-items:center;
+      justify-content:center;gap:.65rem;padding:1.75rem 1rem;
+      color:rgba(245,239,224,.75);text-decoration:none;
+      font-family:var(--ff-mono);font-size:11px;letter-spacing:1.2px;
+      text-transform:uppercase;transition:color .2s;
+    }
+    .store-cta-item:hover{color:#fff}
+    .store-cta-item svg{opacity:.6;transition:opacity .2s}
+    .store-cta-item:hover svg{opacity:1}
+
+  
+    .search-wrap{
+      max-width:560px;margin:0 auto 18px;padding:0 16px;
+    }
+    .search-box{
+      position:relative;display:flex;align-items:center;
+      background:var(--cream);border:1.5px solid var(--border);
+      border-radius:999px;padding:10px 16px;box-shadow:var(--shadow-sm);
+    }
+    .search-box svg{flex:0 0 auto;color:var(--ink-soft);margin-right:8px}
+    #product-search{
+      flex:1;border:none;background:transparent;outline:none;
+      font-family:var(--ff-body);font-size:15px;color:var(--ink);
+      position:static;width:100%;height:auto;opacity:1;
+    }
+    #product-search::placeholder{color:var(--ink-soft);opacity:.65}
+    #search-clear{
+      display:none;border:none;background:none;cursor:pointer;
+      color:var(--ink-soft);font-size:18px;line-height:1;padding:0 2px;
+    }
+    #search-no-results{
+      display:none;text-align:center;padding:40px 16px;color:var(--ink-soft);
+      font-family:var(--ff-body);font-size:15px;
+    }
+  
+    .stock-tag{font-family:var(--ff-mono);font-size:10px;letter-spacing:.3px;
+      margin-top:4px;display:inline-block;padding:2px 8px;border-radius:20px;}
+    .stock-tag--low{background:var(--terra-lt);color:var(--terra);}
+    .stock-tag--ok{background:var(--green-lt);color:var(--green-mid);}
+  </style>
+</head>
+<body>
+
+<!-- ══ OVERLAYS ══ -->
+<div class="menu-overlay" id="menu-overlay" onclick="closeMenu()"></div>
+<div class="menu-overlay" id="cart-overlay" onclick="closeCart()"></div>
+
+<!-- ══════════════════════════════════════════
+     SIDE MENU
+══════════════════════════════════════════ -->
+<nav id="side-menu" aria-label="Main menu">
+  <div class="menu-header">
+    <div class="menu-logo">The Container Market</div>
+    <button id="menu-close" onclick="closeMenu()" aria-label="Close menu">✕</button>
+  </div>
+
+  <div class="menu-section">
+    <div class="menu-section-label">Shop</div>
+    <button class="menu-item" onclick="filterFromMenu('all')">
+      <span class="mi-icon" aria-hidden="true" style="font-size:10px;color:var(--terra);font-weight:700">›</span>
+      <span class="mi-label">All Products</span>
+    </button>
+    <button class="menu-item" onclick="filterFromMenu('decor')">
+      <span class="mi-icon" aria-hidden="true" style="font-size:10px;color:var(--terra);font-weight:700">›</span>
+      <span class="mi-label">Wall Décor</span>
+    </button>
+    <button class="menu-item" onclick="filterFromMenu('clocks')">
+      <span class="mi-icon" aria-hidden="true" style="font-size:10px;color:var(--terra);font-weight:700">›</span>
+      <span class="mi-label">Clocks</span>
+    </button>
+    <button class="menu-item" onclick="filterFromMenu('lighting')">
+      <span class="mi-icon" aria-hidden="true" style="font-size:10px;color:var(--terra);font-weight:700">›</span>
+      <span class="mi-label">Lighting</span>
+    </button>
+    <button class="menu-item" onclick="filterFromMenu('ceramics')">
+      <span class="mi-icon" aria-hidden="true" style="font-size:10px;color:var(--terra);font-weight:700">›</span>
+      <span class="mi-label">Ceramics & Vases</span>
+    </button>
+    <button class="menu-item" onclick="filterFromMenu('textiles')">
+      <span class="mi-icon" aria-hidden="true" style="font-size:10px;color:var(--terra);font-weight:700">›</span>
+      <span class="mi-label">Textiles & Rugs</span>
+    </button>
+    <button class="menu-item" onclick="filterFromMenu('collectibles')">
+      <span class="mi-icon" aria-hidden="true" style="font-size:10px;color:var(--terra);font-weight:700">›</span>
+      <span class="mi-label">Collectibles</span>
+    </button>
+    <button class="menu-item" onclick="filterFromMenu('essentials')">
+      <span class="mi-icon" aria-hidden="true" style="font-size:10px;color:var(--terra);font-weight:700">›</span>
+      <span class="mi-label">Home Essentials</span>
+    </button>
+    <button class="menu-item" onclick="filterFromMenu('stationery')">
+      <span class="mi-icon" aria-hidden="true" style="font-size:10px;color:var(--terra);font-weight:700">›</span>
+      <span class="mi-label">Stationery</span>
+    </button>
+  </div>
+
+  <hr class="menu-divider"/>
+
+  <div class="menu-section">
+    <div class="menu-section-label">My Account</div>
+    <button class="menu-item" onclick="openCart();closeMenu()">
+      <span class="mi-icon" aria-hidden="true" style="font-size:10px;color:var(--terra);font-weight:700">›</span>
+      <span class="mi-label">My Cart</span>
+      <span class="mi-badge" id="menu-cart-count" style="display:none">0</span>
+    </button>
+    <button class="menu-item" onclick="openWishlistWA();closeMenu()">
+      <span class="mi-icon" aria-hidden="true" style="font-size:10px;color:var(--terra);font-weight:700">›</span>
+      <span class="mi-label">My Wishlist</span>
+    </button>
+    <button class="menu-item" onclick="openOrderTracker();closeMenu()">
+      <span class="mi-icon" aria-hidden="true" style="font-size:10px;color:var(--terra);font-weight:700">›</span>
+      <span class="mi-label">Track My Order</span>
+    </button>
+  </div>
+
+  <hr class="menu-divider"/>
+
+  <div class="menu-section">
+    <div class="menu-section-label">Sell with us</div>
+    <button class="menu-item" onclick="openSellerForm();closeMenu()">
+      <span class="mi-icon" aria-hidden="true" style="font-size:10px;color:var(--terra);font-weight:700">›</span>
+      <span class="mi-label">List an Item</span>
+    </button>
+
+  </div>
+
+  <hr class="menu-divider"/>
+
+  <div class="menu-section">
+    <div class="menu-section-label">Info</div>
+    <button class="menu-item" onclick="closeMenu()">
+      <span class="mi-icon" aria-hidden="true" style="font-size:10px;color:var(--terra);font-weight:700">›</span>
+      <span class="mi-label">How it works</span>
+    </button>
+    <button class="menu-item" onclick="closeMenu()">
+      <span class="mi-icon" aria-hidden="true" style="font-size:10px;color:var(--terra);font-weight:700">›</span>
+      <span class="mi-label">Delivery & Pickup</span>
+    </button>
+    <button class="menu-item" onclick="closeMenu()">
+      <span class="mi-icon" aria-hidden="true" style="font-size:10px;color:var(--terra);font-weight:700">›</span>
+      <span class="mi-label">Returns Policy</span>
+    </button>
+  </div>
+
+  
+</nav>
+
+<!-- ══════════════════════════════════════════
+     CART DRAWER
+══════════════════════════════════════════ -->
+<div id="cart-drawer" aria-label="Shopping cart" role="complementary">
+  <div class="cart-header">
+    <h3>My Cart</h3>
+    <button id="cart-close" onclick="closeCart()" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-list">
+    <div class="cart-empty">
+      
+      Your cart is empty.<br>Tap <strong>Add to Cart</strong> on any product.
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none">
+    <div class="cart-subtotal">
+      <span>Subtotal</span>
+      <span id="cart-subtotal-val">₦0</span>
+    </div>
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cart-total-val">₦0</span>
+    </div>
+    <button class="btn-checkout" onclick="checkoutPaystack()">
+      Pay with Paystack
+    </button>
+    <button class="btn-wa-checkout" onclick="checkoutWA()">
+      Order via WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+
+<header id="hero" role="banner">
+  <nav class="hero-topbar" aria-label="Site navigation">
+    <div class="logo" aria-label="The Container Market">
+      The Container Market
+      <span>thecontainermarket.ng</span>
+    </div>
+    <div class="topbar-right">
+      <button id="cart-btn" onclick="openCart()" aria-label="Shopping cart">
+         Cart <span id="cart-count" aria-live="polite">0</span>
+      </button>
+      <button id="btn-wishlist" aria-label="Wishlist" style="display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      <button id="btn-menu" onclick="openMenu()" aria-label="Open menu" style="letter-spacing:1px;font-size:16px">&#9776;</button>
+    </div>
+  </nav>
+
+  <div class="hero-body">
+    <p class="hero-eyebrow">Lagos · Nigeria · Free Delivery on Orders ₦50k+</p>
+    <h1 class="hero-headline">
+      Vintage finds.<br><em>Real bargains.</em><br>Delivered.
+    </h1>
+    <p class="hero-sub">Curated interior pieces, décor & stationery. Buy online or enquire on WhatsApp.</p>
+    <div class="hero-search" role="search">
+      <label for="input-search" class="visually-hidden">Search products</label>
+      <input id="input-search" type="search" placeholder="Search: clock, lamp, vase…" autocomplete="off"/>
+      <button type="button" aria-label="Search">Search</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-pill"><strong id="stat-count">0+</strong> Live listings</div>
+      <div class="stat-pill"><strong>₦4,500 – ₦85k</strong> Price range</div>
+      <div class="stat-pill">Lagos delivery</div>
+    </div>
+  </div>
+
+  <div class="hero-filters" role="group" aria-label="Filter by category">
+    <button class="filter-chip active" data-filter="all" aria-pressed="true">All</button>
+    <button class="filter-chip" data-filter="decor" aria-pressed="false">Wall Décor</button>
+    <button class="filter-chip" data-filter="clocks" aria-pressed="false">Clocks</button>
+    <button class="filter-chip" data-filter="lighting" aria-pressed="false">Lighting</button>
+    <button class="filter-chip" data-filter="ceramics" aria-pressed="false">Ceramics</button>
+    <button class="filter-chip" data-filter="textiles" aria-pressed="false">Textiles</button>
+    <button class="filter-chip" data-filter="collectibles" aria-pressed="false">Collectibles</button>
+    <button class="filter-chip" data-filter="essentials" aria-pressed="false">Essentials</button>
+    <button class="filter-chip" data-filter="stationery" aria-pressed="false">Stationery</button>
+  </div>
+
+<!-- ══ LAUNCH SALE BANNER ══ -->
+<div id="sale-banner" role="alert">
+  <div class="sale-banner-inner">
+    
+    <div class="sale-text">
+      <div class="sale-title">WEBSITE LAUNCH SALE</div>
+      <div class="sale-sub">Old stock clearance · Limited time · Prices slashed</div>
+    </div>
+    <button class="sale-cta" onclick="document.getElementById('list-root').scrollIntoView({behavior:'smooth'})">
+      Shop Sale
+    </button>
+  </div>
+</div>
+
+</header>
+
+<!-- ══════════════════════════════════════════
+     MAIN
+══════════════════════════════════════════ -->
+<main id="main">
+  <section id="insights-panel" aria-label="Market insights">
+    
+    <div class="insights-text">
+      <div class="insights-label">Today's pick</div>
+      <p class="insights-msg"><strong>Fans &amp; clocks</strong> are most-enquired this week. Scroll down to see all pieces.</p>
+    </div>
+    <button id="insights-refresh" aria-label="Refresh insight">↺</button>
+  </section>
+
+    <div class="search-wrap">
+    <div class="search-box">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="product-search" placeholder="Search products…" autocomplete="off" oninput="filterProducts()"/>
+      <button id="search-clear" onclick="clearSearch()" aria-label="Clear search">✕</button>
+    </div>
+  </div>
+
+<div class="section-head">
+    <h2>All <em>listings</em></h2>
+    <a href="#list-root" id="items-count-link">62 items →</a>
+  </div>
+
+  <ul id="list-root" aria-label="Product listings">
+    <li id="search-no-results" style="list-style:none;width:100%">No products match your search.</li>
+    <li class="product-card" data-category="decor">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p000.jpg" alt="&quot;DREAM&quot; Wall Sign" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save &quot;DREAM&quot; Wall Sign to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">"DREAM" Wall Sign</div>
+        <div class="card-origin">Black & silver · wall art</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦5,000</span><span class="card-price-orig">₦10,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="&quot;DREAM&quot; Wall Sign" data-price="5000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="&quot;DREAM&quot; Wall Sign" data-price="5000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="decor">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p001.jpg" alt="&quot;FAITH&quot; Metal Letters" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save &quot;FAITH&quot; Metal Letters to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">"FAITH" Metal Letters</div>
+        <div class="card-origin">Silver chrome · wall letters set</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦5,000</span><span class="card-price-orig">₦10,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="&quot;FAITH&quot; Metal Letters" data-price="5000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="&quot;FAITH&quot; Metal Letters" data-price="5000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="decor">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p002.jpg" alt="Butterfly Wall Plaque" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save Butterfly Wall Plaque to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Butterfly Wall Plaque</div>
+        <div class="card-origin">Sage green · Love Makes a Happy Home</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦8,000</span><span class="card-price-orig">₦12,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Butterfly Wall Plaque" data-price="8000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Butterfly Wall Plaque" data-price="8000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="decor">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p003.jpg" alt="FRIENDS Animal Figurines" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save FRIENDS Animal Figurines to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">FRIENDS Animal Figurines</div>
+        <div class="card-origin">Resin · Fox, Rabbit &amp; Meerkat set — 1 left</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦10,000</span><span class="card-price-orig">₦22,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="FRIENDS Animal Figurines" data-price="10000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="FRIENDS Animal Figurines" data-price="10000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="decor">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p004.jpg" alt="Ampersand Wall Art" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save Ampersand Wall Art to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Ampersand Wall Art</div>
+        <div class="card-origin">Copper & verdigris metal · industrial</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦25,000</span><span class="card-price-orig">₦35,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Ampersand Wall Art" data-price="25000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Ampersand Wall Art" data-price="25000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="decor">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p005.jpg" alt="&quot;It&#39;s the Little Things&quot;" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save &quot;It&#39;s the Little Things&quot; to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">"It's the Little Things"</div>
+        <div class="card-origin">Framed print · wood frame · 40×50cm</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦20,000</span><span class="card-price-orig">₦30,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="&quot;It&#39;s the Little Things&quot;" data-price="20000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="&quot;It&#39;s the Little Things&quot;" data-price="20000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="decor">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p006.jpg" alt="Black Metal Circle Sculpture" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save Black Metal Circle Sculpture to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Black Metal Circle Sculpture</div>
+        <div class="card-origin">Matte steel · small size · 1 piece only</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦20,000</span><span class="card-price-orig">₦45,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Black Metal Circle Sculpture" data-price="20000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Black Metal Circle Sculpture" data-price="20000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="clocks">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p007.jpg" alt="Vintage Gear Wall Clock" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save Vintage Gear Wall Clock to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Vintage Gear Wall Clock</div>
+        <div class="card-origin">Black & aged cream · retro dial</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦30,000</span><span class="card-price-orig">₦38,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Vintage Gear Wall Clock" data-price="30000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Vintage Gear Wall Clock" data-price="30000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="clocks">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p008.jpg" alt="Geometric Wire Clock" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save Geometric Wire Clock to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Geometric Wire Clock</div>
+        <div class="card-origin">Black matte steel · gold hands</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦25,000</span><span class="card-price-orig">₦38,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Geometric Wire Clock" data-price="25000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Geometric Wire Clock" data-price="25000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="clocks">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p009.jpg" alt="Ceramic Clock & Vase Set" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save Ceramic Clock & Vase Set to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Ceramic Clock & Vase Set</div>
+        <div class="card-origin">3-piece floral quartz set</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦25,000</span><span class="card-price-orig">₦35,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Ceramic Clock & Vase Set" data-price="25000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Ceramic Clock & Vase Set" data-price="25000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="lighting">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p010.jpg" alt="LED Decorative Tealights" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save LED Decorative Tealights to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">LED Decorative Tealights</div>
+        <div class="card-origin">2-pack · no wax · long lasting</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦8,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="LED Decorative Tealights" data-price="8000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="LED Decorative Tealights" data-price="8000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="lighting">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p011.jpg" alt="Gold Globe Table Lamp" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save Gold Globe Table Lamp to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Gold Globe Table Lamp</div>
+        <div class="card-origin">Matte gold dome · filament bulb</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦30,000</span><span class="card-price-orig">₦35,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Gold Globe Table Lamp" data-price="30000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Gold Globe Table Lamp" data-price="30000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="lighting">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p012.jpg" alt="Moroccan Filigree Lantern" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save Moroccan Filigree Lantern to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Moroccan Filigree Lantern</div>
+        <div class="card-origin">Dark metal · ornate cutwork · large</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦20,000</span><span class="card-price-orig">₦35,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Moroccan Filigree Lantern" data-price="20000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Moroccan Filigree Lantern" data-price="20000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="lighting">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p013.jpg" alt="Torchiere Floor Lamp" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save Torchiere Floor Lamp to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Torchiere Floor Lamp</div>
+        <div class="card-origin">Brushed steel · uplight + reading arm</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦85,000</span><span class="card-price-orig">₦75,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Torchiere Floor Lamp" data-price="85000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Torchiere Floor Lamp" data-price="85000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="ceramics">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p014.jpg" alt="Blue & White Vase Set" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save Blue & White Vase Set to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Blue & White Vase Set</div>
+        <div class="card-origin">6 mini porcelain vases on wood shelf</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦38,000</span><span class="card-price-orig">₦45,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Blue & White Vase Set" data-price="38000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Blue & White Vase Set" data-price="38000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="ceramics">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p015.jpg" alt="Round Mirror Frames" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Round Mirror Frames to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Round Mirror Frames</div>
+        <div class="card-origin">Coley & Gill · 3-pack with mounts</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦14,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Round Mirror Frames" data-price="14000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Round Mirror Frames" data-price="14000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="ceramics">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p016.jpg" alt="Iris Blue Ceramic Planter" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save Iris Blue Ceramic Planter to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Iris Blue Ceramic Planter</div>
+        <div class="card-origin">Hand-painted iris flowers · glazed</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦19,000</span><span class="card-price-orig">₦22,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Iris Blue Ceramic Planter" data-price="19000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Iris Blue Ceramic Planter" data-price="19000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="ceramics">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p017.jpg" alt="Floral Relief Ceramic Bowl" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save Floral Relief Ceramic Bowl to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Floral Relief Ceramic Bowl</div>
+        <div class="card-origin">Cream raised floral pattern</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦19,000</span><span class="card-price-orig">₦28,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Floral Relief Ceramic Bowl" data-price="19000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Floral Relief Ceramic Bowl" data-price="19000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="ceramics">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p018.jpg" alt="Terracotta Plant Pots" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save Terracotta Plant Pots to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Terracotta Plant Pots</div>
+        <div class="card-origin">Classic clay · 2-piece set</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦8,500</span><span class="card-price-orig">₦12,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Terracotta Plant Pots" data-price="8500" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Terracotta Plant Pots" data-price="8500" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="textiles">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p019.jpg" alt="Linen Blend Curtains" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save Linen Blend Curtains to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Linen Blend Curtains</div>
+        <div class="card-origin">4 panels · 36×84″ · denim blue</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦30,000</span><span class="card-price-orig">₦38,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Linen Blend Curtains" data-price="30000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Linen Blend Curtains" data-price="30000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="textiles">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p020.jpg" alt="Grey Abstract Runner Rug" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save Grey Abstract Runner Rug to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Grey Abstract Runner Rug</div>
+        <div class="card-origin">Geometric pattern · 80×240cm · thick pile</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦65,000</span><span class="card-price-orig">₦90,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Grey Abstract Runner Rug" data-price="65000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Grey Abstract Runner Rug" data-price="65000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="collectibles">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p021.jpg" alt="Black Marble Elephant Bookend" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save Black Marble Elephant Bookend to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Black Marble Elephant Bookend</div>
+        <div class="card-origin">Heavy carved stone · trunk up — pair</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦20,000</span><span class="card-price-orig">₦32,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Black Marble Elephant Bookend" data-price="20000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Black Marble Elephant Bookend" data-price="20000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="collectibles">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p022.jpg" alt="Rustic Barn Star" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Rustic Barn Star to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Rustic Barn Star</div>
+        <div class="card-origin">Hammered metal · jute string hanger</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦9,500</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Rustic Barn Star" data-price="9500" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Rustic Barn Star" data-price="9500" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="collectibles">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p023.jpg" alt="Artist Wooden Easel" loading="lazy"/>
+        <span class="card-badge card-badge--offer" style="background:#E01010;color:#fff">Sale</span>
+        <button class="card-wishlist" aria-label="Save Artist Wooden Easel to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Artist Wooden Easel</div>
+        <div class="card-origin">Pine · foldable · full-size with painting</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦18,500</span><span class="card-price-orig">₦25,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Artist Wooden Easel" data-price="18500" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Artist Wooden Easel" data-price="18500" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="essentials">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p024.jpg" alt="Door Stopper Set" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Door Stopper Set to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Door Stopper Set</div>
+        <div class="card-origin">3-piece · wedge + spring stopper</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦12,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Door Stopper Set" data-price="12000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Door Stopper Set" data-price="12000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="essentials">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p025.jpg" alt="Door & Window Alarm" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Door & Window Alarm to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Door & Window Alarm</div>
+        <div class="card-origin">Wireless security · easy install</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦12,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Door & Window Alarm" data-price="12000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Door & Window Alarm" data-price="12000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="essentials">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p026.jpg" alt="Twist Ties Spool" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Twist Ties Spool to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Twist Ties Spool</div>
+        <div class="card-origin">100-piece with cutter · multipurpose</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦5,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Twist Ties Spool" data-price="5000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Twist Ties Spool" data-price="5000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="essentials">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p027.jpg" alt="Joeski Wall Mug Holder" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Joeski Wall Mug Holder to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Joeski Wall Mug Holder</div>
+        <div class="card-origin">Grey rubber · holds any mug · wall mount</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦8,500</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Joeski Wall Mug Holder" data-price="8500" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Joeski Wall Mug Holder" data-price="8500" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="stationery">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p028.jpg" alt="Mini Stapler Set — Yellow" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Mini Stapler Set — Yellow to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Mini Stapler Set — Yellow</div>
+        <div class="card-origin">Sterling · 10mm · 500 staples</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦10,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Mini Stapler Set — Yellow" data-price="10000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Mini Stapler Set — Yellow" data-price="10000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="stationery">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p029.jpg" alt="Mini Stapler Set — Red" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Mini Stapler Set — Red to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Mini Stapler Set — Red</div>
+        <div class="card-origin">Sterling · 10mm · 500 staples</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦10,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Mini Stapler Set — Red" data-price="10000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Mini Stapler Set — Red" data-price="10000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="stationery">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p030.jpg" alt="Tape Dispenser with Tape" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Tape Dispenser with Tape to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Tape Dispenser with Tape</div>
+        <div class="card-origin">Sterling · black · compact</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦10,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Tape Dispenser with Tape" data-price="10000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Tape Dispenser with Tape" data-price="10000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="stationery">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p031.jpg" alt="Paper Punch" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Paper Punch to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Paper Punch</div>
+        <div class="card-origin">Sterling · single-hole · heavy duty</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦10,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Paper Punch" data-price="10000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Paper Punch" data-price="10000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="stationery">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p032.jpg" alt="Eraser Tool Designs" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Eraser Tool Designs to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Eraser Tool Designs</div>
+        <div class="card-origin">Pride · 4-pack · wrench & bolt shapes</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦5,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Eraser Tool Designs" data-price="5000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Eraser Tool Designs" data-price="5000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="essentials">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p033.jpg" alt="Hose Clamps (Set of 8)" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Hose Clamps (Set of 8) to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Hose Clamps (Set of 8)</div>
+        <div class="card-origin">Assorted sizes · stainless steel</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦10,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Hose Clamps (Set of 8)" data-price="10000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Hose Clamps (Set of 8)" data-price="10000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="essentials">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p034.jpg" alt="Handy Hooks" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Handy Hooks to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Handy Hooks</div>
+        <div class="card-origin">2-pack · adhesive-backed</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦7,500</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Handy Hooks" data-price="7500" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Handy Hooks" data-price="7500" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="essentials">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p035.jpg" alt="Sliding Window Locks" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Sliding Window Locks to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Sliding Window Locks</div>
+        <div class="card-origin">2-pack · no tools needed</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦10,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Sliding Window Locks" data-price="10000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Sliding Window Locks" data-price="10000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="essentials">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p036.jpg" alt="3½&quot; Deluxe Hasp" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save 3½&quot; Deluxe Hasp to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">3½" Deluxe Hasp</div>
+        <div class="card-origin">Chrome · mounting hardware included</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦8,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="3½&quot; Deluxe Hasp" data-price="8000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="3½&quot; Deluxe Hasp" data-price="8000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="essentials">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p037.jpg" alt="Sheet Grippers" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Sheet Grippers to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Sheet Grippers</div>
+        <div class="card-origin">4-pack · fits any size bed</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦6,500</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Sheet Grippers" data-price="6500" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Sheet Grippers" data-price="6500" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="essentials">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p038.jpg" alt="Mounting Tape" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Mounting Tape to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Mounting Tape</div>
+        <div class="card-origin">Double stick foam · 3/4" x 5.5yd</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦4,500</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Mounting Tape" data-price="4500" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Mounting Tape" data-price="4500" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="essentials">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p039.jpg" alt="Shower Hair Trap" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Shower Hair Trap to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Shower Hair Trap</div>
+        <div class="card-origin">Fits most drains · durable plastic</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦5,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Shower Hair Trap" data-price="5000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Shower Hair Trap" data-price="5000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="essentials">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p040.jpg" alt="Toilet Paper Holder" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Toilet Paper Holder to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Toilet Paper Holder</div>
+        <div class="card-origin">White · wall mount</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦12,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Toilet Paper Holder" data-price="12000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Toilet Paper Holder" data-price="12000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="collectibles">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p041.jpg" alt="&quot;Celebrate&quot; Jointed Banner" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save &quot;Celebrate&quot; Jointed Banner to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">"Celebrate" Jointed Banner</div>
+        <div class="card-origin">7 ft · party décor</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦6,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="&quot;Celebrate&quot; Jointed Banner" data-price="6000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="&quot;Celebrate&quot; Jointed Banner" data-price="6000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="decor">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p042.jpg" alt="Wooden Glass Holder Set" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Wooden Glass Holder Set to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Wooden Glass Holder Set</div>
+        <div class="card-origin">Pine · glass insert · 6-slot tray</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦15,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Wooden Glass Holder Set" data-price="15000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Wooden Glass Holder Set" data-price="15000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="decor">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p043.jpg" alt="Aluminum Leaf Trays" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Aluminum Leaf Trays to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Aluminum Leaf Trays</div>
+        <div class="card-origin">Set of 2 · handled serving trays</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦20,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Aluminum Leaf Trays" data-price="20000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Aluminum Leaf Trays" data-price="20000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="decor">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p044.jpg" alt="Gold Wire Cage Baskets" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Gold Wire Cage Baskets to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Gold Wire Cage Baskets</div>
+        <div class="card-origin">Set of 2 · wood base</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦30,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Gold Wire Cage Baskets" data-price="30000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Gold Wire Cage Baskets" data-price="30000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="decor">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p045.jpg" alt="Dried Potpourri Bag" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Dried Potpourri Bag to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Dried Potpourri Bag</div>
+        <div class="card-origin">Mixed botanicals · large bag</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦10,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Dried Potpourri Bag" data-price="10000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Dried Potpourri Bag" data-price="10000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="ceramics">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p046.jpg" alt="Ceramic Candle Holder" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Ceramic Candle Holder to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Ceramic Candle Holder</div>
+        <div class="card-origin">Pierced porcelain · glow effect</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦19,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Ceramic Candle Holder" data-price="19000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Ceramic Candle Holder" data-price="19000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="ceramics">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p047.jpg" alt="White Ridged Planter" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save White Ridged Planter to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">White Ridged Planter</div>
+        <div class="card-origin">Fluted design · matte finish</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦7,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="White Ridged Planter" data-price="7000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="White Ridged Planter" data-price="7000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="textiles">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p048.jpg" alt="&quot;Laundry&quot; Storage Bag" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save &quot;Laundry&quot; Storage Bag to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">"Laundry" Storage Bag</div>
+        <div class="card-origin">Grey canvas · carry handles</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦15,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="&quot;Laundry&quot; Storage Bag" data-price="15000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="&quot;Laundry&quot; Storage Bag" data-price="15000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="decor">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p049.jpg" alt="Sunflower Bouquet" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Sunflower Bouquet to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Sunflower Bouquet</div>
+        <div class="card-origin">Artificial · sunflowers & daisy</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦8,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Sunflower Bouquet" data-price="8000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Sunflower Bouquet" data-price="8000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="collectibles">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p050.jpg" alt="Glass Rooster Figurine" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Glass Rooster Figurine to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Glass Rooster Figurine</div>
+        <div class="card-origin">Hand-blown · red & white</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦20,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Glass Rooster Figurine" data-price="20000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Glass Rooster Figurine" data-price="20000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="collectibles">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p051.jpg" alt="Clay Figurine — Girl in Blue" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Clay Figurine — Girl in Blue to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Clay Figurine — Girl in Blue</div>
+        <div class="card-origin">Hand-painted · one of a kind</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦10,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Clay Figurine — Girl in Blue" data-price="10000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Clay Figurine — Girl in Blue" data-price="10000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="decor">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p052.jpg" alt="&quot;Our Family&quot; Wall Sign" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save &quot;Our Family&quot; Wall Sign to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">"Our Family" Wall Sign</div>
+        <div class="card-origin">Wood-look · sentiment print</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦10,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="&quot;Our Family&quot; Wall Sign" data-price="10000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="&quot;Our Family&quot; Wall Sign" data-price="10000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="essentials">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p053.jpg" alt="Step Trash Can" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Step Trash Can to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Step Trash Can</div>
+        <div class="card-origin">Soft-close lid · steel or black — 18.4×25cm</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦23,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Step Trash Can" data-price="23000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Step Trash Can" data-price="23000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="clocks">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p054.jpg" alt="Silver Chrome Wall Clock" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Silver Chrome Wall Clock to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Silver Chrome Wall Clock</div>
+        <div class="card-origin">Brushed silver · gold hands</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦35,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Silver Chrome Wall Clock" data-price="35000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Silver Chrome Wall Clock" data-price="35000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="clocks">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p055.jpg" alt="Roman Numeral Wall Clock" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Roman Numeral Wall Clock to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Roman Numeral Wall Clock</div>
+        <div class="card-origin">Edinburgh Clock Works · antique bronze</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦20,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Roman Numeral Wall Clock" data-price="20000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Roman Numeral Wall Clock" data-price="20000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="decor">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p056.jpg" alt="Framed Landscape Painting" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Framed Landscape Painting to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Framed Landscape Painting</div>
+        <div class="card-origin">Oil-style print · gold frame</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦18,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Framed Landscape Painting" data-price="18000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Framed Landscape Painting" data-price="18000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="textiles">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p057.jpg" alt="Santa Bath Rug & Lid Cover Set" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Santa Bath Rug & Lid Cover Set to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Santa Bath Rug & Lid Cover Set</div>
+        <div class="card-origin">Holiday Time · contour rug + toilet lid cover</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦15,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Santa Bath Rug & Lid Cover Set" data-price="15000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Santa Bath Rug & Lid Cover Set" data-price="15000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="essentials">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p058.jpg" alt="Ceiling Pot Rack with Hooks" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Ceiling Pot Rack with Hooks to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Ceiling Pot Rack with Hooks</div>
+        <div class="card-origin">Wood rail · hanging storage for pots & utensils</div>
+        <span class="stock-tag stock-tag--ok">In stock</span>
+        <div class="card-price-row"><span class="card-price">₦25,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Ceiling Pot Rack with Hooks" data-price="25000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Ceiling Pot Rack with Hooks" data-price="25000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="lighting">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p059.jpg" alt="Twisted LED Floor Lamp" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Twisted LED Floor Lamp to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Twisted LED Floor Lamp</div>
+        <div class="card-origin">Chrome finish · sculptural crossed design</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦45,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Twisted LED Floor Lamp" data-price="45000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Twisted LED Floor Lamp" data-price="45000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="clocks">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p060.jpg" alt="Rustic Leaf Mosaic Wall Clock" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Rustic Leaf Mosaic Wall Clock to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Rustic Leaf Mosaic Wall Clock</div>
+        <div class="card-origin">Hand-painted wood panel · gold leaf accent</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦40,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Rustic Leaf Mosaic Wall Clock" data-price="40000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Rustic Leaf Mosaic Wall Clock" data-price="40000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+    <li class="product-card" data-category="clocks">
+      <div class="card-img" onclick="handleCardImgClick(event,this)">
+        <img src="p061.jpg" alt="Antique Mint Tripod Clock" loading="lazy"/>
+        <button class="card-wishlist" aria-label="Save Antique Mint Tripod Clock to wishlist"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Antique Mint Tripod Clock</div>
+        <div class="card-origin">Distressed metal · 1862 dial · hairpin legs</div>
+        <span class="stock-tag stock-tag--low">Only 1 available</span>
+        <div class="card-price-row"><span class="card-price">₦18,000</span></div>
+        <div class="card-actions">
+          <button class="btn-enquire" aria-label="Enquire on WhatsApp">WA Enquire</button>
+          <button class="btn-buy" data-product="Antique Mint Tripod Clock" data-price="18000" aria-label="Buy now">Buy Now</button>
+          <button class="btn-cart" data-product="Antique Mint Tripod Clock" data-price="18000" aria-label="Add to cart">Add to Cart</button>
+        </div>
+      </div>
+    </li>
+  </ul>
+
+  <!-- ══ SELLER UPLOAD ══ -->
+  <section id="seller-section" aria-label="Sell with us">
+    <div class="seller-header" onclick="toggleSellerForm()" role="button" tabindex="0" aria-expanded="false">
+      <div>
+        <h3>Got a piece to sell?</h3>
+        <p>List your item — we handle enquiries same day</p>
+      </div>
+      <span class="seller-toggle" id="seller-toggle-icon">▼</span>
+    </div>
+    <div class="seller-form" id="seller-form">
+      <div class="sf-grid">
+        <div class="sf-field">
+          <label>Photo of your item *</label>
+          <input type="file" id="sf-photo-input" accept="image/*"
+                 style="position:absolute;width:1px;height:1px;opacity:0"
+                 onchange="sfPhotoSelected(event)"/>
+          <button type="button" id="sf-photo-btn" onclick="document.getElementById('sf-photo-input').click()">
+            Tap to upload your photo
+          </button>
+          <img id="sf-preview" alt="Item preview"/>
+        </div>
+        <div class="sf-row">
+          <div class="sf-field">
+            <label>Item name *</label>
+            <input id="sf-name" type="text" placeholder="e.g. Wooden wall art"/>
+          </div>
+          <div class="sf-field">
+            <label>Category</label>
+            <select id="sf-cat">
+              <option value="Décor">Wall Décor</option>
+              <option value="Clocks">Clocks</option>
+              <option value="Lighting">Lighting</option>
+              <option value="Ceramics">Ceramics</option>
+              <option value="Textiles">Textiles</option>
+              <option value="Collectibles">Collectibles</option>
+              <option value="Essentials">Home Essentials</option>
+              <option value="Stationery">Stationery</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="sf-row">
+          <div class="sf-field">
+            <label>Your price (₦) *</label>
+            <input id="sf-price" type="number" placeholder="e.g. 15000"/>
+          </div>
+          <div class="sf-field">
+            <label>Condition</label>
+            <select id="sf-condition">
+              <option>New</option>
+              <option>Like new</option>
+              <option>Good</option>
+              <option>Fair</option>
+            </select>
+          </div>
+        </div>
+        <div class="sf-field">
+          <label>Description</label>
+          <textarea id="sf-desc" placeholder="Describe the item — size, material, any defects…"></textarea>
+        </div>
+        <div class="sf-field">
+          <label>Your WhatsApp number *</label>
+          <input id="sf-wa" type="tel" placeholder="+234 800 000 0000"/>
+        </div>
+        <div class="sf-field">
+          <label>Your name</label>
+          <input id="sf-seller-name" type="text" placeholder="Amaka O."/>
+        </div>
+        <button class="btn-seller-submit" onclick="submitSellerForm()">
+          Send listing to WhatsApp
+        </button>
+      </div>
+    </div>
+  </section>
+
+<!-- ══ STORE LOCATOR ══ -->
+<section id="store-locator" aria-label="Store location">
+
+  <!-- Address + hours bar -->
+  <div class="store-info-bar">
+    <div class="store-info-inner">
+      <div class="store-info-block">
+        <div class="store-info-label">Our Store</div>
+        <div class="store-info-value">499A, Agidimo Road, Amuwo-Odofin, Mile 2, Lagos</div>
+      </div>
+      <div class="store-info-divider"></div>
+      <div class="store-info-block">
+        <div class="store-info-label">Opening Hours</div>
+        <div class="store-info-value">Mon – Fri &nbsp; 9:00am – 7:00pm</div>
+        <div class="store-info-value">Saturday &nbsp; 10:00am – 7:00pm</div>
+        <div class="store-info-value store-info-muted">Sunday &nbsp; Online only</div>
+      </div>
+      <div class="store-info-divider"></div>
+      <div class="store-info-block">
+        <a class="store-dir-btn" href="https://maps.google.com/?q=499A+Agidimo+Road+Amuwo-Odofin+Mile2+Lagos+Nigeria" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          GET DIRECTIONS
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-width map -->
+  <div class="store-map-full">
+    <iframe
+      src="https://maps.google.com/maps?q=499A+Agidimo+Road+Amuwo-Odofin+Mile2+Lagos+Nigeria&output=embed&z=16"
+      width="100%"
+      height="100%"
+      style="border:0;display:block"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="The Container Market — 499A Agidimo Road, Amuwo-Odofin, Mile 2, Lagos">
+    </iframe>
+  </div>
+
+  <!-- Bottom CTA strip — exactly like bCODE -->
+  <div class="store-cta-strip">
+    
+    <a class="store-cta-item" href="https://maps.google.com/?q=499A+Agidimo+Road+Amuwo-Odofin+Mile2+Lagos+Nigeria" target="_blank" rel="noopener">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span>FIND OUR STORE</span>
+    </a>
+  </div>
+
+</section>
+
+</main>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer id="footer" role="contentinfo">
+  <div class="footer-logo">The Container Market</div>
+  <p class="footer-tagline">Vintage & Bargain Interiors · Nigeria</p>
+  <hr class="footer-divider"/>
+  <div class="footer-newsletter">
+    <p>New arrivals weekly. No spam.</p>
+    <div class="nl-row">
+      <label for="input-email" class="visually-hidden">Email</label>
+      <input id="input-email" type="email" placeholder="your@email.com"/>
+      <button class="nl-btn" type="button" onclick="subscribeNewsletter()">Subscribe</button>
+    </div>
+  </div>
+  <nav aria-label="Footer links">
+    <div class="footer-links">
+      <a href="#" onclick="openInfoModal('how');return false;">How it works</a>
+      <a href="#" onclick="openSellerForm();return false;">Sell with us</a>
+      <a href="#" onclick="openOrderTracker();return false;">Track my order</a>
+      <a href="#" onclick="makeOffer();return false;">Make an offer</a>
+      <a href="#" onclick="document.getElementById('store-locator').scrollIntoView({behavior:'smooth',block:'start'});return false;">Delivery & pickup</a>
+      <a href="#" onclick="openInfoModal('faq');return false;">FAQs</a>
+      <a href="#" onclick="openInfoModal('secure');return false;">Secure payments</a>
+      <a href="#" onclick="openInfoModal('contact');return false;">Contact us</a>
+    </div>
+  </nav>
+  <div class="footer-social">
+    <a class="social-btn" href="https://instagram.com/thecontainermarket.ng" target="_blank" rel="noopener">📸 Instagram</a>
+    <a class="social-btn" href="https://facebook.com" target="_blank" rel="noopener">📘 Facebook</a>
+    <a class="social-btn" href="https://wa.me/2349052352101" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <p class="footer-copy">© 2026 thecontainermarket.ng — All rights reserved</p>
+</footer>
+
+<!-- Floating WhatsApp -->
+<button id="wa-float" aria-label="Chat on WhatsApp">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+    <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.554 4.124 1.528 5.855L0 24l6.335-1.512A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.88 0-3.638-.504-5.15-1.385l-.37-.22-3.762.898.938-3.65-.24-.383A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+  </svg>
+  Chat with us
+</button>
+
+<!-- Paystack pay modal -->
+<div id="pay-modal" role="dialog" aria-modal="true" aria-label="Complete purchase">
+  <div class="pay-sheet">
+    <h3 id="pay-item-name">Item</h3>
+    <div class="pay-price" id="pay-item-price"></div>
+    <label for="pay-email">Email address</label>
+    <input id="pay-email" type="email" placeholder="you@email.com" autocomplete="email"/>
+    <label for="pay-phone">Phone / WhatsApp</label>
+    <input id="pay-phone" type="tel" placeholder="+234 800 000 0000" autocomplete="tel"/>
+    <label for="pay-fullname">Full name</label>
+    <input id="pay-fullname" type="text" placeholder="Amaka Okonkwo" autocomplete="name"/>
+    <div class="pay-actions">
+      <button class="btn-pay-cancel" id="pay-cancel">Cancel</button>
+      <button class="btn-pay-confirm" id="pay-confirm">Pay with Paystack</button>
+    </div>
+  </div>
+</div>
+
+<!-- Order tracker modal -->
+<div id="orders-modal" role="dialog" aria-modal="true">
+  <div class="orders-sheet">
+    <h3>Track My Order</h3>
+    <p>Enter the phone number or email you used when ordering. We'll send your order status via WhatsApp.</p>
+    <input id="track-input" type="text" placeholder="Phone number or email"/>
+    <button class="btn-track" onclick="submitTrack()">Send me my order status</button>
+    <button class="btn-close-orders" onclick="closeOrderTracker()">Cancel</button>
+    <div id="track-result"></div>
+  </div>
+</div>
+
+<div id="info-modal" role="dialog" aria-modal="true">
+  <div class="info-sheet">
+    <h3 id="info-modal-title">How it works</h3>
+    <div class="info-tabs">
+      <button class="info-tab" data-tab="how" onclick="switchInfoTab('how')">How it works</button>
+      <button class="info-tab" data-tab="faq" onclick="switchInfoTab('faq')">FAQs</button>
+      <button class="info-tab" data-tab="secure" onclick="switchInfoTab('secure')">Secure payments</button>
+      <button class="info-tab" data-tab="contact" onclick="switchInfoTab('contact')">Contact us</button>
+    </div>
+
+    <div class="info-panel" data-panel="how">
+      <h4>Buying on thecontainermarket.ng</h4>
+      <ol>
+        <li>Browse or search for a piece you like.</li>
+        <li>Tap <strong>WA Enquire</strong> to ask a question first, or <strong>Buy Now</strong> to check out directly.</li>
+        <li>Pay securely with Paystack, or arrange payment on WhatsApp.</li>
+        <li>We confirm your order and arrange delivery or pickup in Lagos.</li>
+      </ol>
+      <h4>Selling with us</h4>
+      <p>Tap "Sell with us" to submit a photo, price and description of your item. We review every submission before it goes live.</p>
+    </div>
+
+    <div class="info-panel" data-panel="faq">
+      <h4>Are these items new or used?</h4>
+      <p>A mix — every listing says "new" or "pre-loved" and describes its condition.</p>
+      <h4>Can I negotiate the price?</h4>
+      <p>Yes — tap "Make an offer" or WhatsApp us with the item name and your offer.</p>
+      <h4>Do you deliver outside Lagos?</h4>
+      <p>We currently deliver within Lagos and offer pickup at our store. See "Delivery & pickup" for details.</p>
+      <h4>What if an item arrives damaged?</h4>
+      <p>Message us on WhatsApp within 24 hours of delivery with photos and we'll sort it out.</p>
+    </div>
+
+    <div class="info-panel" data-panel="secure">
+      <h4>Paying online</h4>
+      <p>Card payments are processed by <strong>Paystack</strong>, a licensed Nigerian payment provider. We never see or store your card details.</p>
+      <h4>Paying on WhatsApp</h4>
+      <p>You can also arrange bank transfer directly with us on WhatsApp — we'll always confirm your order before you pay.</p>
+    </div>
+
+    <div class="info-panel" data-panel="contact">
+      <h4>Get in touch</h4>
+      <p>Fastest response is on WhatsApp — tap below to chat with us directly.</p>
+      <button class="btn-track" onclick="window.open(waLink('Hi! I have a question about thecontainermarket.ng'),'_blank','noopener')">Chat on WhatsApp</button>
+      <p style="margin-top:.75rem">You can also find us on Instagram and Facebook via the links in the footer.</p>
+    </div>
+
+    <button class="btn-close-info" onclick="closeInfoModal()">Close</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ── CONFIG ── */
+const CONFIG = {
+  whatsappNumber: '2349052352101',  // ← your real number
+  paystackKey:    'pk_live_23599f601df7f401fab266eb761ae168bc88dc43',
+  siteName:       'thecontainermarket.ng',
+  currency:       'NGN',
+};
+
+function waLink(msg){ return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`; }
+function $(id){ return document.getElementById(id); }
+function fmt(n){ return '₦'+parseInt(n).toLocaleString('en-NG'); }
+
+/* ── TOAST ── */
+function toast(msg, type='info'){
+  document.querySelector('.tcm-toast')?.remove();
+  const el=document.createElement('div');
+  el.className='tcm-toast';
+  el.setAttribute('role','status');
+  el.textContent=msg;
+  const bg={info:'#2A4033',success:'#2A6B3A',error:'#B03A1A'}[type]||'#2A4033';
+  Object.assign(el.style,{
+    position:'fixed',bottom:'5.5rem',left:'50%',
+    transform:'translateX(-50%) translateY(10px)',
+    background:bg,color:'#F5EFE0',padding:'10px 20px',borderRadius:'20px',
+    fontSize:'13px',fontFamily:'DM Mono,monospace',zIndex:'9999',opacity:'0',
+    transition:'opacity .25s,transform .25s',whiteSpace:'nowrap',
+    maxWidth:'90vw',textAlign:'center',pointerEvents:'none',
+  });
+  document.body.appendChild(el);
+  requestAnimationFrame(()=>{ el.style.opacity='1'; el.style.transform='translateX(-50%) translateY(0)'; });
+  setTimeout(()=>{ el.style.opacity='0'; setTimeout(()=>el.remove(),300); },3000);
+}
+
+/* ══════════════════════════════════════════
+   MENU
+══════════════════════════════════════════ */
+function openMenu(){
+  $('side-menu').classList.add('open');
+  $('menu-overlay').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeMenu(){
+  $('side-menu').classList.remove('open');
+  $('menu-overlay').classList.remove('show');
+  document.body.style.overflow='';
+}
+function filterFromMenu(cat){
+  closeMenu();
+  // Trigger the filter chip
+  const chip=document.querySelector(`.filter-chip[data-filter="${cat}"]`);
+  if(chip){ chip.click(); }
+  // Jump straight to the product grid, not the top of <main>
+  setTimeout(()=>{ $('list-root')?.scrollIntoView({behavior:'smooth',block:'start'}); },220);
+}
+
+/* ══════════════════════════════════════════
+   CART
+══════════════════════════════════════════ */
+let cart=[];
+try{ cart=JSON.parse(localStorage.getItem('tcm_cart'))||[]; }catch{ cart=[]; }
+
+function saveCart(){ try{ localStorage.setItem('tcm_cart',JSON.stringify(cart)); }catch{} }
+
+function cartAdd(product, price, imgSrc){
+  const existing=cart.find(i=>i.name===product);
+  if(existing){ existing.qty++; }
+  else{ cart.push({name:product, price:parseInt(price), qty:1, img:imgSrc}); }
+  saveCart();
+  renderCart();
+  updateCartBadge();
+  toast(`"${product}" added to cart`,'success');
+}
+
+function cartRemove(name){
+  cart=cart.filter(i=>i.name!==name);
+  saveCart();
+  renderCart();
+  updateCartBadge();
+}
+
+function cartQty(name, delta){
+  const item=cart.find(i=>i.name===name);
+  if(!item) return;
+  item.qty=Math.max(1,item.qty+delta);
+  saveCart();
+  renderCart();
+  updateCartBadge();
+}
+
+function cartTotal(){ return cart.reduce((s,i)=>s+i.price*i.qty,0); }
+
+function updateCartBadge(){
+  const total=cart.reduce((s,i)=>s+i.qty,0);
+  const badge=$('cart-count');
+  const menuBadge=$('menu-cart-count');
+  if(badge){
+    badge.textContent=total;
+    badge.classList.toggle('show',total>0);
+  }
+  if(menuBadge){
+    menuBadge.textContent=total;
+    menuBadge.style.display=total>0?'inline':'none';
+  }
+}
+
+function renderCart(){
+  const list=$('cart-items-list');
+  const footer=$('cart-footer');
+  if(!list) return;
+
+  if(!cart.length){
+    list.innerHTML='<div class="cart-empty"><div class="cart-empty-icon">🛒</div>Your cart is empty.<br>Tap <strong>Add to Cart</strong> on any product.</div>';
+    if(footer) footer.style.display='none';
+    // Reset all cart buttons
+    document.querySelectorAll('.btn-cart').forEach(btn=>{
+      btn.textContent='🛒 Add to Cart';
+      btn.classList.remove('in-cart');
+    });
+    return;
+  }
+
+  list.innerHTML=cart.map(item=>`
+    <div class="cart-item">
+      ${item.img ? `<img class="cart-item-img" src="${item.img}" alt="${item.name}"/>` : ''}
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">${fmt(item.price)}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="cartQty('${escAttr(item.name)}',-1)" aria-label="Decrease">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="cartQty('${escAttr(item.name)}',1)" aria-label="Increase">+</button>
+        </div>
+      </div>
+      <button class="cart-item-remove" onclick="cartRemove('${escAttr(item.name)}')" aria-label="Remove">✕</button>
+    </div>`).join('');
+
+  const total=cartTotal();
+  if($('cart-subtotal-val')) $('cart-subtotal-val').textContent=fmt(total);
+  if($('cart-total-val'))    $('cart-total-val').textContent=fmt(total);
+  if(footer) footer.style.display='block';
+
+  // Update cart buttons state
+  document.querySelectorAll('.btn-cart').forEach(btn=>{
+    const name=btn.dataset.product;
+    const inCart=cart.some(i=>i.name===name);
+    btn.textContent=inCart?'✓ In Cart':'🛒 Add to Cart';
+    btn.classList.toggle('in-cart',inCart);
+  });
+}
+
+function openCart(){
+  $('cart-drawer').classList.add('open');
+  $('cart-overlay').classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeCart(){
+  $('cart-drawer').classList.remove('open');
+  $('cart-overlay').classList.remove('show');
+  document.body.style.overflow='';
+}
+
+function checkoutWA(){
+  if(!cart.length){ toast('Your cart is empty','error'); return; }
+  const lines=cart.map(i=>`• ${i.name} x${i.qty} — ${fmt(i.price*i.qty)}`).join('\n');
+  const total=cartTotal();
+  const msg=`Hi! I'd like to order the following from ${CONFIG.siteName}:\n\n${lines}\n\nTotal: ${fmt(total)}\n\nPlease confirm availability and delivery details.`;
+  window.open(waLink(msg),'_blank','noopener');
+  closeCart();
+}
+
+function checkoutPaystack(){
+  if(!cart.length){ toast('Your cart is empty','error'); return; }
+  // For multi-item cart, open pay modal with total
+  currentItem={
+    name:`Cart (${cart.length} item${cart.length>1?'s':''})`,
+    price:cartTotal(),
+  };
+  $('pay-item-name').textContent=currentItem.name;
+  $('pay-item-price').textContent=fmt(currentItem.price);
+  $('pay-email').value='';
+  $('pay-phone').value='';
+  $('pay-fullname').value='';
+  closeCart();
+  $('pay-modal').classList.add('open');
+}
+
+/* ══════════════════════════════════════════
+   WISHLIST
+══════════════════════════════════════════ */
+const Wishlist={
+  key:'tcm_wishlist',
+  get(){ try{ return JSON.parse(localStorage.getItem(this.key))||[]; }catch{ return []; } },
+  save(l){ try{ localStorage.setItem(this.key,JSON.stringify(l)); }catch{} },
+  toggle(name){ let l=this.get(),i=l.indexOf(name); if(i===-1){l.push(name);this.save(l);return true;} l.splice(i,1);this.save(l);return false; },
+  has(name){ return this.get().includes(name); },
+  count(){ return this.get().length; },
+};
+
+function syncWishlistUI(){
+  document.querySelectorAll('.card-wishlist').forEach(btn=>{
+    const name=btn.closest('.product-card').querySelector('.card-name').textContent.trim();
+    const saved=Wishlist.has(name);
+    btn.textContent=saved?'❤️':'🤍';
+    btn.classList.toggle('saved',saved);
+    btn.setAttribute('aria-pressed',saved?'true':'false');
+  });
+  const wb=$('btn-wishlist');
+  if(wb){ const n=Wishlist.count(); wb.textContent=n>0?`Saved (${n})`:'Saved'; }
+}
+
+function openWishlistWA(){
+  const list=Wishlist.get();
+  if(!list.length){ toast('Wishlist empty. Tap 🤍 on any item first.'); return; }
+  window.open(waLink(`Hi! My wishlist from ${CONFIG.siteName}:\n\n${list.map((n,i)=>`${i+1}. ${n}`).join('\n')}\n\nPlease confirm availability.`),'_blank','noopener');
+}
+
+/* ══════════════════════════════════════════
+   FILTERS
+══════════════════════════════════════════ */
+function initFilters(){
+  const chips=document.querySelectorAll('.filter-chip');
+  const cards=document.querySelectorAll('#list-root .product-card');
+  chips.forEach(chip=>{
+    chip.addEventListener('click',()=>{
+      chips.forEach(c=>{ c.setAttribute('aria-pressed','false'); c.classList.remove('active'); });
+      chip.setAttribute('aria-pressed','true'); chip.classList.add('active');
+      const f=chip.dataset.filter;
+      let shown=0;
+      let firstVisible=null;
+      cards.forEach(card=>{
+        const show=f==='all'||card.dataset.category===f;
+        card.style.display=show?'':'none';
+        if(show){ shown++; if(!firstVisible) firstVisible=card; }
+      });
+      const link=$('items-count-link');
+      if(link) link.textContent=`${shown} items →`;
+      // Jump straight to the filtered results — no manual scrolling needed
+      (firstVisible||$('list-root'))?.scrollIntoView({behavior:'smooth',block:'start'});
+      replayReveal(cards);
+    });
+  });
+}
+
+/* ══════════════════════════════════════════
+   SEARCH
+══════════════════════════════════════════ */
+function initSearch(){
+  const input=$('input-search');
+  const btn=document.querySelector('.hero-search button');
+  const cards=document.querySelectorAll('#list-root .product-card');
+  function run(){
+    const q=input.value.trim().toLowerCase();
+    // Reset all filters
+    document.querySelectorAll('.filter-chip').forEach(c=>{
+      c.classList.remove('active'); c.setAttribute('aria-pressed','false');
+    });
+    document.querySelector('.filter-chip[data-filter="all"]')?.classList.add('active');
+    if(!q){ cards.forEach(c=>c.style.display=''); return; }
+    let found=0;
+    cards.forEach(card=>{
+      const show=card.textContent.toLowerCase().includes(q);
+      card.style.display=show?'':'none';
+      if(show) found++;
+    });
+    if(!found) toast(`No results for "${input.value}". Try "clock" or "vase".`);
+    else $('list-root')?.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  if(btn) btn.addEventListener('click',run);
+  if(input) input.addEventListener('keydown',e=>{ if(e.key==='Enter') run(); });
+}
+
+/* ══════════════════════════════════════════
+   WA ENQUIRE
+══════════════════════════════════════════ */
+function initEnquire(){
+  document.querySelectorAll('.btn-enquire').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      const card=btn.closest('.product-card');
+      const name=card.querySelector('.card-name').textContent.trim();
+      const price=card.querySelector('.card-price').textContent.trim();
+      window.open(waLink(`Hi! I'm interested in the *${name}* (${price}) on ${CONFIG.siteName}. Is it still available?`),'_blank','noopener');
+    });
+  });
+}
+
+/* ══════════════════════════════════════════
+   ADD TO CART BUTTONS
+══════════════════════════════════════════ */
+function initCartButtons(){
+  document.querySelectorAll('.btn-cart').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      const card=btn.closest('.product-card');
+      const name=card.querySelector('.card-name').textContent.trim();
+      const priceEl=card.querySelector('.card-price');
+      const price=priceEl?priceEl.textContent.replace(/[₦,]/g,'').trim():'0';
+      const img=card.querySelector('.card-img img');
+      const imgSrc=img?img.src:'';
+
+      if(cart.some(i=>i.name===name)){
+        // Already in cart — open cart
+        openCart();
+      } else {
+        cartAdd(name,price,imgSrc);
+      }
+    });
+  });
+}
+
+/* ══════════════════════════════════════════
+   PAYSTACK
+══════════════════════════════════════════ */
+let currentItem={};
+
+function initBuyNow(){
+  document.querySelectorAll('.btn-buy').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      const card=btn.closest('.product-card');
+      currentItem={
+        name:card.querySelector('.card-name').textContent.trim(),
+        price:parseInt(btn.dataset.price),
+      };
+      $('pay-item-name').textContent=currentItem.name;
+      $('pay-item-price').textContent=fmt(currentItem.price);
+      $('pay-email').value='';
+      $('pay-phone').value='';
+      $('pay-fullname').value='';
+      $('pay-modal').classList.add('open');
+    });
+  });
+
+  $('pay-cancel')?.addEventListener('click',()=>$('pay-modal').classList.remove('open'));
+  $('pay-modal')?.addEventListener('click',e=>{ if(e.target===$('pay-modal')) $('pay-modal').classList.remove('open'); });
+
+  $('pay-confirm')?.addEventListener('click',()=>{
+    const email=$('pay-email').value.trim();
+    const phone=$('pay-phone').value.trim();
+    const name=$('pay-fullname').value.trim();
+    if(!email||!email.includes('@')){ toast('Enter a valid email.','error'); return; }
+    if(!name){ toast('Enter your full name.','error'); return; }
+    const handler=PaystackPop.setup({
+      key:CONFIG.paystackKey,
+      email,
+      amount:currentItem.price*100,
+      currency:CONFIG.currency,
+      ref:'TCM-'+Date.now(),
+      metadata:{custom_fields:[
+        {display_name:'Product',variable_name:'product',value:currentItem.name},
+        {display_name:'Phone',variable_name:'phone',value:phone},
+        {display_name:'Customer',variable_name:'customer_name',value:name},
+      ]},
+      callback(response){
+        $('pay-modal').classList.remove('open');
+        // Clear cart if this was a cart checkout
+        if(currentItem.name.startsWith('Cart')){
+          const summary=cart.map(i=>`• ${i.name} x${i.qty}`).join('\n');
+          cart=[]; saveCart(); renderCart(); updateCartBadge();
+          toast('Payment confirmed. We will contact you on WhatsApp.','success');
+          setTimeout(()=>window.open(waLink(`Hi! I paid for my cart on ${CONFIG.siteName}.\nRef: ${response.reference}\nItems:\n${summary}\nName: ${name} | Phone: ${phone}`),'_blank','noopener'),1500);
+        } else {
+          toast('Payment confirmed. We will message you on WhatsApp.','success');
+          setTimeout(()=>window.open(waLink(`Hi! I paid for *${currentItem.name}* on ${CONFIG.siteName}.\nRef: ${response.reference}\nName: ${name} | Phone: ${phone}`),'_blank','noopener'),1500);
+        }
+      },
+      onClose(){ toast('Payment cancelled.'); }
+    });
+    handler.openIframe();
+  });
+}
+
+/* ══════════════════════════════════════════
+   WISHLIST BUTTONS
+══════════════════════════════════════════ */
+function initWishlistButtons(){
+  document.querySelectorAll('.card-wishlist').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      const name=btn.closest('.product-card').querySelector('.card-name').textContent.trim();
+      const added=Wishlist.toggle(name);
+      syncWishlistUI();
+      toast(added?`❤️ "${name}" saved to wishlist`:`Removed from wishlist`);
+    });
+  });
+  $('btn-wishlist')?.addEventListener('click', openWishlistWA);
+}
+
+/* ══════════════════════════════════════════
+   SELLER FORM
+══════════════════════════════════════════ */
+function toggleSellerForm(){
+  const form=$('seller-form');
+  const icon=$('seller-toggle-icon');
+  const header=document.querySelector('.seller-header');
+  const open=form.classList.toggle('open');
+  icon.classList.toggle('open',open);
+  header.setAttribute('aria-expanded',open);
+}
+
+function openSellerForm(){
+  const form=$('seller-form');
+  if(!form.classList.contains('open')) toggleSellerForm();
+  $('seller-section').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function sfPhotoSelected(e){
+  const file=e.target.files[0];
+  if(!file) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const preview=$('sf-preview');
+    preview.src=ev.target.result;
+    preview.style.display='block';
+    $('sf-photo-btn').textContent='✓ Photo ready — tap to change';
+  };
+  reader.readAsDataURL(file);
+}
+
+function submitSellerForm(){
+  const name=$('sf-name').value.trim();
+  const price=$('sf-price').value.trim();
+  const wa=$('sf-wa').value.trim();
+  const cat=$('sf-cat').value;
+  const condition=$('sf-condition').value;
+  const desc=$('sf-desc').value.trim();
+  const sellerName=$('sf-seller-name').value.trim();
+
+  if(!name){ toast('Please enter the item name.','error'); return; }
+  if(!price){ toast('Please enter your asking price.','error'); return; }
+  if(!wa){ toast('Please enter your WhatsApp number.','error'); return; }
+
+  const msg=`Hi! I'd like to list an item on ${CONFIG.siteName}.\n\n`+
+    `*Item:* ${name}\n`+
+    `*Category:* ${cat}\n`+
+    `*Price:* ₦${parseInt(price).toLocaleString('en-NG')}\n`+
+    `*Condition:* ${condition}\n`+
+    (desc?`*Description:* ${desc}\n`:'')+
+    (sellerName?`*Seller:* ${sellerName}\n`:'')+
+    `*My WhatsApp:* ${wa}\n\n`+
+    `I'll send photos now.`;
+
+  window.open(waLink(msg),'_blank','noopener');
+
+  // Reset form
+  $('sf-name').value=''; $('sf-price').value='';
+  $('sf-wa').value=''; $('sf-desc').value='';
+  $('sf-seller-name').value='';
+  $('sf-preview').style.display='none';
+  $('sf-photo-btn').textContent='📷 Tap to upload your photo';
+  toast('Opening WhatsApp with your listing details.','success');
+}
+
+/* ══════════════════════════════════════════
+   ORDER TRACKER
+══════════════════════════════════════════ */
+function openOrderTracker(){
+  $('orders-modal').classList.add('open');
+  $('track-input').value='';
+  $('track-result').style.display='none';
+}
+function closeOrderTracker(){ $('orders-modal').classList.remove('open'); }
+
+/* ══════════════════════════════════════════
+   INFO MODAL — How it works / FAQs / Secure payments / Contact
+══════════════════════════════════════════ */
+const INFO_TITLES = {how:'How it works', faq:'FAQs', secure:'Secure payments', contact:'Contact us'};
+function openInfoModal(tab){
+  switchInfoTab(tab||'how');
+  $('info-modal').classList.add('open');
+}
+function closeInfoModal(){ $('info-modal').classList.remove('open'); }
+function switchInfoTab(tab){
+  document.querySelectorAll('.info-tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===tab));
+  document.querySelectorAll('.info-panel').forEach(p=>p.classList.toggle('active', p.dataset.panel===tab));
+  const title=$('info-modal-title'); if(title) title.textContent=INFO_TITLES[tab]||'Info';
+}
+function makeOffer(){
+  window.open(waLink("Hi! I'd like to make an offer on an item from thecontainermarket.ng. Item: ___"),'_blank','noopener');
+}
+
+function submitTrack(){
+  const val=$('track-input').value.trim();
+  if(!val){ toast('Enter your phone number or email.','error'); return; }
+  // Send to WA — you manually respond with order status
+  const msg=`Hi! I'd like to track my order on ${CONFIG.siteName}.\nPhone/Email: ${val}`;
+  window.open(waLink(msg),'_blank','noopener');
+  $('track-result').textContent='Opening WhatsApp — we\'ll reply with your order status shortly.';
+  $('track-result').style.display='block';
+}
+
+/* ══════════════════════════════════════════
+   FLOATING WA
+══════════════════════════════════════════ */
+function initFloatingWA(){
+  $('wa-float')?.addEventListener('click',()=>
+    window.open(waLink(`Hi! I found you on ${CONFIG.siteName} and I'd love to know more.`),'_blank','noopener'));
+}
+
+/* ══════════════════════════════════════════
+   INSIGHTS
+══════════════════════════════════════════ */
+const INSIGHTS=[
+  '<strong>Fans & clocks</strong> are most-enquired this week.',
+  '<strong>Blue & white vase set</strong> — 5 enquiries this week, act fast!',
+  'Tap 🤍 on any item to save to wishlist and share via WhatsApp.',
+  '<strong>Stationery sets</strong> selling fast — staplers almost gone.',
+  'New terracotta pots just added — perfect for indoor plants.',
+  '<strong>Moroccan lantern</strong> is a customer favourite this month.',
+];
+let insightIdx=0;
+function initInsights(){
+  const btn=$('insights-refresh'),msg=document.querySelector('#insights-panel .insights-msg');
+  if(!btn||!msg) return;
+  msg.style.transition='opacity .35s';
+  function showNext(){
+    insightIdx=(insightIdx+1)%INSIGHTS.length;
+    msg.style.opacity='0';
+    setTimeout(()=>{ msg.innerHTML=INSIGHTS[insightIdx]; msg.style.opacity='1'; },350);
+  }
+  btn.addEventListener('click', showNext);
+  // Auto-rotate like a gif/ticker, pausing briefly after manual refresh
+  let autoTimer=setInterval(showNext, 4000);
+  btn.addEventListener('click',()=>{
+    clearInterval(autoTimer);
+    autoTimer=setInterval(showNext, 4000);
+  });
+}
+
+/* ══════════════════════════════════════════
+   NEWSLETTER
+══════════════════════════════════════════ */
+function subscribeNewsletter(){
+  const input=$('input-email');
+  if(!input?.value.trim()||!input.value.includes('@')){toast('Enter a valid email.','error');return;}
+  toast('Subscribed. Welcome to thecontainermarket.ng','success');
+  input.value='';
+}
+
+/* ══════════════════════════════════════════
+   LIGHTBOX
+══════════════════════════════════════════ */
+let lbImages=[],lbIndex=0,lbTouchStartX=0;
+
+function handleCardImgClick(event,el){
+  if(event.target.classList.contains('card-wishlist')) return;
+  if(event.target.closest('.card-wishlist')) return;
+  const img=el.querySelector('img');
+  if(!img?.src) return;
+  const extraRaw=el.dataset.images||'';
+  const extras=extraRaw?extraRaw.split('||').filter(Boolean):[];
+  openLightbox([img.src,...extras],0);
+}
+
+let lbRotation=0, lbZoom=1;
+
+function buildLightbox(){
+  if($('tcm-lightbox')) return;
+  const style=document.createElement('style');
+  style.textContent=`
+    #tcm-lightbox{display:none;position:fixed;inset:0;z-index:9000;
+      background:rgba(0,0,0,.93);align-items:center;justify-content:center;flex-direction:column}
+    #tcm-lightbox.open{display:flex}
+    #lb-toolbar{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;
+      justify-content:space-between;padding:12px 16px;z-index:9002;}
+    #lb-tools{display:flex;gap:8px}
+    #lb-close,#lb-zoom-in,#lb-zoom-out,#lb-rotate{
+      background:rgba(255,255,255,.15);border:none;color:#fff;
+      font-size:18px;width:40px;height:40px;border-radius:50%;
+      cursor:pointer;display:flex;align-items:center;justify-content:center;
+      transition:background .2s;-webkit-tap-highlight-color:transparent;}
+    #lb-close{font-size:20px}
+    #lb-close:hover,#lb-zoom-in:hover,#lb-zoom-out:hover,#lb-rotate:hover{
+      background:rgba(255,255,255,.28)}
+    #lb-img-wrap{
+      width:88vw;max-width:460px;aspect-ratio:3/4;position:relative;
+      overflow:hidden;border-radius:10px;
+    }
+    #lb-img{width:100%;height:100%;object-fit:contain;display:block;
+      transition:opacity .18s, transform .3s ease;
+      user-select:none;-webkit-user-drag:none;
+      -webkit-touch-callout:none;pointer-events:none;
+      transform-origin:center center;}
+    #lb-prev,#lb-next{position:fixed;top:50%;transform:translateY(-50%);
+      background:rgba(255,255,255,.15);border:none;color:#fff;
+      font-size:30px;width:44px;height:64px;border-radius:8px;
+      cursor:pointer;z-index:9001;-webkit-tap-highlight-color:transparent;}
+    #lb-prev{left:8px}#lb-next{right:8px}
+    #lb-dots{display:flex;gap:8px;margin-top:14px;justify-content:center}
+    .lb-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3);
+      border:none;cursor:pointer;padding:0;transition:background .15s,transform .15s}
+    .lb-dot.active{background:#fff;transform:scale(1.3)}
+    #lb-counter{color:rgba(255,255,255,.55);font-size:12px;font-family:monospace;margin-top:8px}
+    #lb-hint{color:rgba(255,255,255,.35);font-size:11px;font-family:monospace;margin-top:5px}
+    #lb-zoom-level{color:rgba(255,255,255,.45);font-size:10px;font-family:monospace;margin-top:3px}`;
+  document.head.appendChild(style);
+
+  const lb=document.createElement('div');
+  lb.id='tcm-lightbox';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
+  lb.innerHTML=`
+    <div id="lb-toolbar">
+      <button id="lb-close" aria-label="Close">✕</button>
+      <div id="lb-tools">
+        <button id="lb-zoom-out" aria-label="Zoom out" title="Zoom out">－</button>
+        <button id="lb-zoom-in"  aria-label="Zoom in"  title="Zoom in">＋</button>
+        <button id="lb-rotate"   aria-label="Rotate"   title="Rotate image">↻</button>
+      </div>
+    </div>
+    <button id="lb-prev" style="display:none" aria-label="Previous">‹</button>
+    <div id="lb-img-wrap"><img id="lb-img" src="" alt="Product photo"/></div>
+    <button id="lb-next" style="display:none" aria-label="Next">›</button>
+    <div id="lb-dots"></div>
+    <div id="lb-counter"></div>
+    <div id="lb-zoom-level"></div>
+    <div id="lb-hint"></div>`;
+  document.body.appendChild(lb);
+
+  lb.addEventListener('click',e=>{ if(e.target===lb) closeLightbox(); });
+  $('lb-close').addEventListener('click',closeLightbox);
+  $('lb-prev').addEventListener('click',e=>{ e.stopPropagation(); lbGo(lbIndex-1); });
+  $('lb-next').addEventListener('click',e=>{ e.stopPropagation(); lbGo(lbIndex+1); });
+
+  // Rotate
+  $('lb-rotate').addEventListener('click',e=>{
+    e.stopPropagation();
+    lbRotation=(lbRotation+90)%360;
+    lbApplyTransform();
+  });
+
+  // Zoom
+  $('lb-zoom-in').addEventListener('click',e=>{
+    e.stopPropagation();
+    lbZoom=Math.min(3,parseFloat((lbZoom+0.25).toFixed(2)));
+    lbApplyTransform();
+  });
+  $('lb-zoom-out').addEventListener('click',e=>{
+    e.stopPropagation();
+    lbZoom=Math.max(0.5,parseFloat((lbZoom-0.25).toFixed(2)));
+    lbApplyTransform();
+  });
+
+  // Keyboard
+  document.addEventListener('keydown',e=>{
+    if(!$('tcm-lightbox').classList.contains('open')) return;
+    if(e.key==='Escape') closeLightbox();
+    if(e.key==='ArrowLeft') lbGo(lbIndex-1);
+    if(e.key==='ArrowRight') lbGo(lbIndex+1);
+    if(e.key==='+') { lbZoom=Math.min(3,lbZoom+0.25); lbApplyTransform(); }
+    if(e.key==='-') { lbZoom=Math.max(0.5,lbZoom-0.25); lbApplyTransform(); }
+    if(e.key==='r') { lbRotation=(lbRotation+90)%360; lbApplyTransform(); }
+  });
+
+  // Touch swipe
+  const wrap=$('lb-img-wrap');
+  wrap.addEventListener('touchstart',e=>{ lbTouchStartX=e.touches[0].clientX; },{passive:true});
+  wrap.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-lbTouchStartX;
+    if(Math.abs(dx)>40) lbGo(dx<0?lbIndex+1:lbIndex-1);
+  });
+}
+
+function lbApplyTransform(){
+  const img=$('lb-img');
+  if(!img) return;
+  img.style.transform=`rotate(${lbRotation}deg) scale(${lbZoom})`;
+  const zl=$('lb-zoom-level');
+  if(zl) zl.textContent=lbZoom!==1?`${Math.round(lbZoom*100)}%`:'';
+}
+
+function openLightbox(images,startIndex=0){
+  buildLightbox();
+  lbImages=Array.isArray(images)?images:[images];
+  lbIndex=startIndex;
+  lbRotation=0; lbZoom=1;
+  $('tcm-lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+  lbRender();
+}
+function closeLightbox(){
+  $('tcm-lightbox')?.classList.remove('open');
+  document.body.style.overflow='';
+}
+function lbGo(idx){
+  if(lbImages.length<2) return;
+  lbIndex=(idx+lbImages.length)%lbImages.length;
+  lbRotation=0; lbZoom=1;
+  lbApplyTransform();
+  lbRender();
+}
+function lbRender(){
+  const img=$('lb-img'),multi=lbImages.length>1;
+  img.style.opacity='0';
+  const ni=new Image();
+  ni.onload=()=>{ img.src=ni.src; img.style.opacity='1'; };
+  ni.src=lbImages[lbIndex];
+  $('lb-prev').style.display=$('lb-next').style.display=multi?'block':'none';
+  $('lb-dots').innerHTML=multi?lbImages.map((_,i)=>`<button class="lb-dot${i===lbIndex?' active':''}" onclick="lbGo(${i})"></button>`).join(''):'';
+  $('lb-counter').textContent=multi?`${lbIndex+1} / ${lbImages.length}`:'';
+  $('lb-hint').textContent=multi?'← swipe for more →':'Tap outside to close';
+}
+function initLightbox(){
+  document.querySelectorAll('.card-img').forEach(el=>{
+    el.style.cursor='pointer';
+    const img=el.querySelector('img');
+    if(img) img.style.pointerEvents='none';
+  });
+}
+
+/* ══════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════ */
+function escAttr(s){ return s.replace(/'/g,"\\'").replace(/"/g,'&quot;'); }
+
+/* ══════════════════════════════════════════
+   HERO SLIDESHOW
+══════════════════════════════════════════ */
+
+
+/* ══════════════════════════════════════════
+   BOOT
+══════════════════════════════════════════ */
+
+function initSlideshow(){
+  var track = document.getElementById('strack');
+  var dots  = document.querySelectorAll('.sdot');
+  var btnP  = document.getElementById('sarrow-prev');
+  var btnN  = document.getElementById('sarrow-next');
+  if(!track) return;
+  var cards = Array.from(track.querySelectorAll('.scard'));
+  var total = cards.length;
+  var current = 0;
+  var timer = null;
+  function getW(){ return cards[0] ? cards[0].offsetWidth + 16 : 0; }
+  function goTo(idx){
+    current = ((idx % total) + total) % total;
+    track.style.transform = 'translateX(-'+(current*getW())+'px)';
+    dots.forEach(function(d,i){ d.classList.toggle('sactive', i===current); });
+  }
+  function next(){ goTo(current+1); }
+  function prev(){ goTo(current-1); }
+  function startAuto(){ clearInterval(timer); timer=setInterval(next,3500); }
+  function pauseAuto(){ clearInterval(timer); }
+  if(btnN) btnN.addEventListener('click',function(){ next(); startAuto(); });
+  if(btnP) btnP.addEventListener('click',function(){ prev(); startAuto(); });
+  dots.forEach(function(d,i){ d.addEventListener('click',function(){ goTo(i); startAuto(); }); });
+  track.addEventListener('mouseenter', pauseAuto);
+  track.addEventListener('mouseleave', startAuto);
+  var tx=0;
+  track.addEventListener('touchstart',function(e){ tx=e.touches[0].clientX; },{passive:true});
+  track.addEventListener('touchend',function(e){
+    var dx=e.changedTouches[0].clientX-tx;
+    if(Math.abs(dx)>40){ dx<0?next():prev(); startAuto(); }
+  });
+  window.addEventListener('resize',function(){ goTo(current); });
+  startAuto();
+}
+
+/* ══════════════════════════════════════════
+   SCROLL REVEAL — cards fade/rise into view
+══════════════════════════════════════════ */
+let revealObserver;
+function initReveal(){
+  const cards=document.querySelectorAll('#list-root .product-card');
+  cards.forEach((card,i)=>{
+    card.classList.add('reveal');
+    card.style.transitionDelay=(i%8)*45+'ms'; // stagger within each visual row
+  });
+  revealObserver=new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.1});
+  cards.forEach(card=>revealObserver.observe(card));
+}
+// Re-triggers the reveal for cards that just became visible after a filter change
+function replayReveal(cards){
+  let i=0;
+  cards.forEach(card=>{
+    if(card.style.display==='none') return;
+    card.classList.remove('in');
+    card.style.transitionDelay=(i%8)*40+'ms';
+    i++;
+    requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.add('in')));
+  });
+}
+
+/* ══════════════════════════════════════════
+   COUNT-UP — hero stat animates in on load
+══════════════════════════════════════════ */
+function initCountUp(){
+  const el=$('stat-count');
+  if(!el) return;
+  const target=59;
+  const duration=900;
+  const start=performance.now();
+  function tick(now){
+    const p=Math.min(1,(now-start)/duration);
+    const eased=1-Math.pow(1-p,3);
+    el.textContent=Math.round(eased*target)+'+';
+    if(p<1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  syncWishlistUI();
+  renderCart();
+  updateCartBadge();
+  initFilters();
+  initSearch();
+  initEnquire();
+  initCartButtons();
+  initBuyNow();
+  initWishlistButtons();
+  initFloatingWA();
+  initInsights();
+  initLightbox();
+  initSlideshow();
+  initReveal();
+  initCountUp();
+});
+
+
+    function filterProducts(){
+      var q = document.getElementById('product-search').value.trim().toLowerCase();
+      var clearBtn = document.getElementById('search-clear');
+      clearBtn.style.display = q ? 'block' : 'none';
+      var cards = document.querySelectorAll('#list-root > li.product-card');
+      var visibleCount = 0;
+      cards.forEach(function(card){
+        var name = (card.querySelector('.card-name')?.textContent || '').toLowerCase();
+        var origin = (card.querySelector('.card-origin')?.textContent || '').toLowerCase();
+        var match = !q || name.indexOf(q) !== -1 || origin.indexOf(q) !== -1;
+        card.style.display = match ? '' : 'none';
+        if(match) visibleCount++;
+      });
+      document.getElementById('search-no-results').style.display = (visibleCount === 0) ? 'block' : 'none';
+    }
+    function clearSearch(){
+      document.getElementById('product-search').value = '';
+      filterProducts();
+      document.getElementById('product-search').focus();
+    }
+</script>
+</body>
+</html>
